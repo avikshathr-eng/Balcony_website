@@ -1,12 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Balcony — Call it before everyone else</title>
-  <meta name="description" content="Balcony is a social prediction game for Indian cinema. Make your calls, earn points, and climb the leaderboard.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balcony | The Prediction Game for Indian Cinema</title>
+<meta name="description" content="Call movies before everyone else. Predict teasers, hype, releases and audience verdicts, earn CRED, build your accuracy and compete with Indian cinema fans around the world.">
+<link rel="canonical" href="https://balconywebsite-2.vercel.app/">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/balcony-icon.png">
+<link rel="stylesheet" href="styles.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Balcony">
+<meta property="og:url" content="https://balconywebsite-2.vercel.app/">
+<meta property="og:title" content="Balcony | The Prediction Game for Indian Cinema">
+<meta property="og:description" content="Call movies before everyone else. Predict teasers, hype, releases and audience verdicts, earn CRED, build your accuracy and compete with Indian cinema fans around the world.">
+<meta property="og:image" content="https://balconywebsite-2.vercel.app/assets/balcony-icon.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Balcony | The Prediction Game for Indian Cinema">
+<meta name="twitter:description" content="Call movies before everyone else. Predict teasers, hype, releases and audience verdicts, earn CRED, build your accuracy and compete with Indian cinema fans around the world.">
+<meta name="twitter:image" content="https://balconywebsite-2.vercel.app/assets/balcony-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Balcony",
+  "applicationCategory": "Game",
+  "genre": "Entertainment",
+  "description": "Balcony is a social prediction game for Indian cinema fans around the world. Make Calls on movie announcements, teasers, trailers, releases and final verdicts, earn CRED and build your accuracy.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -16,40 +47,59 @@
       <img src="assets/balcony-icon.png" alt="Balcony app icon">
       <span>BALCONY</span>
     </a>
-    <nav class="nav-links">
-      <a href="index.html#how">How it works</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy</a>
-      <a class="cta secondary" href="support.html">Contact</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#how">How It Works</a>
+      <a href="#why">Why Balcony</a>
+      <a href="#game">The Game</a>
+      <a href="support.html#faq">FAQ</a>
+      <a href="delete-account.html">ACCOUNT &amp; DATA</a>
+      <a class="cta" href="#join">JOIN BALCONY</a>
     </nav>
   </div>
 </header>
 
 <main>
+
+  <!-- HERO -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
         <div class="eyebrow">For people who always have a take</div>
-        <h1>Call it before everyone else does.</h1>
-        <p>Balcony is a social prediction game for Indian cinema. Make your calls before the reveal, earn virtual points when you're right, and see who really knows the movies.</p>
+        <h1>CALL IT BEFORE<br>EVERYONE ELSE DOES.</h1>
+        <p>You already predict the hit. You already judge the teaser. You already know when the hype feels real.</p>
+        <p class="lede">Now keep score.</p>
+        <p>Balcony is a prediction game for Indian cinema fans around the world.</p>
         <div class="actions">
-          <a class="cta" href="#how">See how it works</a>
-          <a class="cta secondary" href="support.html">Support</a>
+          <a class="cta big" href="#join">JOIN THE BALCONY</a>
+          <a class="cta secondary big" href="#how">SEE HOW IT WORKS</a>
         </div>
-        <div class="micro">No real-money betting. No cash prizes. Just movie instincts and bragging rights.</div>
+        <div class="micro">No betting. No cash.<br>Just cinema instincts, CRED and bragging rights.</div>
       </div>
-      <div class="phone" aria-label="Balcony app preview">
+
+      <div class="phone" aria-hidden="true">
         <div class="screen">
           <div class="screen-top">
-            <div class="tiny">Now predicting</div>
-            <h3>What's your call?</h3>
+            <div class="tiny">Now calling</div>
+            <h3>What will the verdict be?</h3>
           </div>
           <div class="movie-card">
-            <div class="poster"><strong>Movie predictions</strong></div>
-            <div class="question">How will the next big reveal land?</div>
-            <div class="option hot"><span>🔥 Breaks the internet</span><span>+180</span></div>
-            <div class="option"><span>👍 Strong response</span><span>+120</span></div>
-            <div class="option"><span>😶 Mixed reaction</span><span>+210</span></div>
+            <div class="poster"><strong>UNTITLED FILM</strong></div>
+            <div class="question">What will the verdict be?</div>
+            <div class="poll-option positive">
+              <span class="po-label">🔥 Positive</span>
+              <span class="po-meta"><span class="po-pct" data-count="61" data-suffix="%">0%</span><span class="po-cred">200 CRED</span></span>
+            </div>
+            <div class="poll-option">
+              <span class="po-label">😐 Mixed</span>
+              <span class="po-meta"><span class="po-pct" data-count="27" data-suffix="%">0%</span><span class="po-cred">250 CRED</span></span>
+            </div>
+            <div class="poll-option">
+              <span class="po-label">💀 Negative</span>
+              <span class="po-meta"><span class="po-pct" data-count="12" data-suffix="%">0%</span><span class="po-cred">350 CRED</span></span>
+            </div>
           </div>
           <div class="tabs"><b>Movies</b><span>My Calls</span><span>Leaderboard</span></div>
         </div>
@@ -57,38 +107,255 @@
     </div>
   </section>
 
-  <section class="section" id="how">
+  <!-- CULTURAL HOOK -->
+  <section class="section" id="why">
     <div class="container">
-      <div class="eyebrow">How Balcony works</div>
-      <h2>Movies are better when you call your shot.</h2>
-      <p class="section-lead">Balcony turns the conversations movie fans already have into a game. Predictions open across a film's journey, then lock before the outcome is known.</p>
-      <div class="grid3">
-        <article class="card">
-          <div class="num">01 — Pick a movie</div>
-          <h3>Find an open call</h3>
-          <p>Choose a movie with active predictions — from announcement and trailer stages through release and beyond.</p>
-        </article>
-        <article class="card">
-          <div class="num">02 — Make your call</div>
-          <h3>Predict before it locks</h3>
-          <p>Choose what you think will happen. You can update your call while the prediction is still open.</p>
-        </article>
-        <article class="card">
-          <div class="num">03 — Earn the receipts</div>
-          <h3>Score points and rank up</h3>
-          <p>Correct predictions add to your score. Tougher calls can be worth more. The leaderboard keeps the receipts.</p>
-        </article>
+      <div class="section-head reveal">
+        <div class="eyebrow">The take you were already going to have</div>
+        <h2>YOU WERE GOING TO PREDICT IT ANYWAY.</h2>
+        <p class="section-lead">Every Indian movie has the same conversation, on loop, from the first poster to the last show.</p>
       </div>
 
-      <div class="callout">
-        <div>
-          <h3>Same movies. A million opinions.</h3>
-          <p>Balcony gives movie fandom a scoreboard.</p>
+      <div class="timeline">
+        <div class="t-step reveal"><div class="t-label">Announcement</div><div class="t-quote">"Mass combo. This is going to be huge."</div></div>
+        <div class="t-step reveal"><div class="t-label">First Look</div><div class="t-quote">"Okay... now I'm interested."</div></div>
+        <div class="t-step reveal"><div class="t-label">Teaser</div><div class="t-quote">"This just changed the hype."</div></div>
+        <div class="t-step reveal"><div class="t-label">Trailer</div><div class="t-quote">"Hit. Calling it now."</div></div>
+        <div class="t-step reveal"><div class="t-label">Release Day</div><div class="t-quote">"Wait for the public talk."</div></div>
+        <div class="t-step reveal"><div class="t-label">Final Verdict</div><div class="t-quote">"Told you."</div></div>
+      </div>
+
+      <div class="receipts-line reveal">BALCONY KEEPS THE RECEIPTS.</div>
+    </div>
+  </section>
+
+  <!-- HOW THE GAME WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">How the game works</div>
+        <h2>MAKE THE CALL.</h2>
+        <p class="section-lead">Try it. This is a real prediction, the same way it works in the app.</p>
+      </div>
+
+      <div class="predict-widget reveal" id="predictWidget">
+        <div class="pw-q">WHAT WILL THE AUDIENCE VERDICT BE?</div>
+
+        <button class="pw-option" type="button" data-pct="61" data-cred="200">
+          <span class="pw-fill"></span>
+          <span class="pw-row">
+            <span class="pw-label">🔥 POSITIVE</span>
+            <span class="pw-nums"><span class="pw-pct">61%</span><span class="pw-cred">200 CRED</span></span>
+          </span>
+        </button>
+        <button class="pw-option" type="button" data-pct="27" data-cred="250">
+          <span class="pw-fill"></span>
+          <span class="pw-row">
+            <span class="pw-label">😐 MIXED</span>
+            <span class="pw-nums"><span class="pw-pct">27%</span><span class="pw-cred">250 CRED</span></span>
+          </span>
+        </button>
+        <button class="pw-option" type="button" data-pct="12" data-cred="350">
+          <span class="pw-fill"></span>
+          <span class="pw-row">
+            <span class="pw-label">💀 NEGATIVE</span>
+            <span class="pw-nums"><span class="pw-pct">12%</span><span class="pw-cred">350 CRED</span></span>
+          </span>
+        </button>
+
+        <div class="pw-result" id="pwResult">
+          <div class="pw-locked">CALL LOCKED</div>
+          <p id="pwCrowdText"></p>
+          <div class="pw-potential">Potential: <b id="pwPotential"></b></div>
         </div>
-        <a class="cta" href="support.html">Need help?</a>
+
+        <div class="pw-note">CRED is only an in-app score. No real-money betting.</div>
+      </div>
+
+      <div class="pw-explain reveal">
+        <p>The crowd changes as fans make Calls. Your crowd percentage and potential CRED lock in the moment you submit.</p>
+        <p>Calling something early, or correctly going against the crowd, can earn more CRED than following the room.</p>
       </div>
     </div>
   </section>
+
+  <!-- MOVIE JOURNEY -->
+  <section class="section" id="journey">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">The movie journey</div>
+        <h2>ONE MOVIE.<br>MULTIPLE CALLS.</h2>
+        <p class="section-lead">Don't just predict whether a movie will be a hit. Follow the entire journey, stage by stage.</p>
+      </div>
+
+      <div class="journey">
+        <div class="j-step"><div class="j-top"><span class="j-num">01</span></div><div class="j-stage">Announcement</div><div class="j-q">Will the announcement create hype?</div></div>
+        <div class="j-step"><div class="j-top"><span class="j-num">02</span></div><div class="j-stage">First Look</div><div class="j-q">How will fans react?</div></div>
+        <div class="j-step"><div class="j-top"><span class="j-num">03</span></div><div class="j-stage">Teaser</div><div class="j-q">Will it beat the view milestone?</div></div>
+        <div class="j-step"><div class="j-top"><span class="j-num">04</span></div><div class="j-stage">Trailer</div><div class="j-q">Did the hype go up or down?</div></div>
+        <div class="j-step"><div class="j-top"><span class="j-num">05</span></div><div class="j-stage">Release</div><div class="j-q">What will the final audience verdict be?</div></div>
+        <div class="j-step"><div class="j-top"><span class="j-num">06</span></div><div class="j-stage">Final</div><div class="j-q">See who actually called it.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVE YOU KNOW CINEMA -->
+  <section class="section" id="game">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Your record</div>
+        <h2>EVERYONE HAS OPINIONS.<br>BALCONY GIVES YOURS A RECORD.</h2>
+      </div>
+
+      <div class="profile-wrap">
+        <div class="profile-card reveal">
+          <div class="stat-grid">
+            <div class="stat"><div class="s-num" data-count="87" data-suffix="%">0%</div><div class="s-label">Accuracy</div></div>
+            <div class="stat"><div class="s-num" data-count="14" data-prefix="#">#0</div><div class="s-label">This Month</div></div>
+            <div class="stat"><div class="s-num" data-count="6" data-suffix=" 🔥">0</div><div class="s-label">Call Streak</div></div>
+            <div class="stat"><div class="s-num" data-count="2480" data-format="comma">0</div><div class="s-label">CRED</div></div>
+          </div>
+          <div class="badges">
+            <span class="badge">🎯 PERFECT RUN</span>
+            <span class="badge">🔥 HOT HAND</span>
+            <span class="badge">🧠 CONTRARIAN</span>
+            <span class="badge">🎬 FDFS</span>
+          </div>
+        </div>
+
+        <div class="profile-copy reveal">
+          <div class="pc-list">
+            <span>Accuracy.</span><span>Streaks.</span><span>Rankings.</span><span>Bold Calls.</span><span>Badges.</span>
+          </div>
+          <p class="final-line">YOUR MOVIE OPINIONS FINALLY HAVE RECEIPTS.</p>
+          <div class="actions">
+            <a class="cta" href="#join">MAKE YOUR FIRST CALL</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL FANDOM -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">One fandom, everywhere</div>
+        <h2>INDIAN CINEMA DOESN'T STOP<br>AT INDIA'S BORDERS.</h2>
+      </div>
+    </div>
+
+    <div class="marquee-wrap reveal">
+      <div class="marquee" aria-hidden="true">
+        <span>Hyderabad <i>&#8596;</i> Dallas</span>
+        <span>Chennai <i>&#8596;</i> Toronto</span>
+        <span>Mumbai <i>&#8596;</i> London</span>
+        <span>Bengaluru <i>&#8596;</i> Melbourne</span>
+        <span>Kochi <i>&#8596;</i> Dubai</span>
+        <span>Hyderabad <i>&#8596;</i> Dallas</span>
+        <span>Chennai <i>&#8596;</i> Toronto</span>
+        <span>Mumbai <i>&#8596;</i> London</span>
+        <span>Bengaluru <i>&#8596;</i> Melbourne</span>
+        <span>Kochi <i>&#8596;</i> Dubai</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="section-lead reveal" style="margin-top:32px">Fans everywhere are watching the same teasers, arguing about the same trailers and calling the same hits.</p>
+      <div class="global-line reveal">BALCONY GIVES THAT FANDOM ONE SCOREBOARD.</div>
+    </div>
+  </section>
+
+  <!-- DISCOVERY -->
+  <section class="section" id="discovery">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Discovery</div>
+        <h2>TOO MANY MOVIES.<br>TOO EASY TO MISS ONE.</h2>
+        <p class="section-lead">Indian cinema releases movies across languages throughout the year. Balcony helps you find what's live.</p>
+      </div>
+
+      <div class="status-tabs reveal" role="tablist">
+        <button class="status-tab active" data-filter="calling" type="button">Now Calling</button>
+        <button class="status-tab" data-filter="soon" type="button">Coming Soon</button>
+        <button class="status-tab" data-filter="settled" type="button">Recently Settled</button>
+      </div>
+
+      <div class="carousel reveal" id="movieCarousel">
+        <article class="mcard" data-status="calling">
+          <div class="mc-poster" style="--mc-a:#3a1420;--mc-b:#0c0c10">
+            <span class="mc-lang">TELUGU</span>
+            <span class="mc-status calling">Now Calling</span>
+          </div>
+          <div class="mc-body"><div class="mc-title">SKY WAR</div><div class="mc-q">Will the trailer beat the teaser hype?</div></div>
+        </article>
+        <article class="mcard" data-status="calling">
+          <div class="mc-poster" style="--mc-a:#2a1a3a;--mc-b:#0c0c10">
+            <span class="mc-lang">TAMIL</span>
+            <span class="mc-status calling">Now Calling</span>
+          </div>
+          <div class="mc-body"><div class="mc-title">MASS ENTRY</div><div class="mc-q">What will opening day collections look like?</div></div>
+        </article>
+        <article class="mcard" data-status="soon">
+          <div class="mc-poster" style="--mc-a:#1a2a3a;--mc-b:#0c0c10">
+            <span class="mc-lang">HINDI</span>
+            <span class="mc-status soon">Coming Soon</span>
+          </div>
+          <div class="mc-body"><div class="mc-title">DIL SE OUT</div><div class="mc-q">Will the first look create hype?</div></div>
+        </article>
+        <article class="mcard" data-status="calling">
+          <div class="mc-poster" style="--mc-a:#3a2a14;--mc-b:#0c0c10">
+            <span class="mc-lang">MALAYALAM</span>
+            <span class="mc-status calling">Now Calling</span>
+          </div>
+          <div class="mc-body"><div class="mc-title">HIGH RANGE</div><div class="mc-q">Positive, mixed or negative verdict?</div></div>
+        </article>
+        <article class="mcard" data-status="settled">
+          <div class="mc-poster" style="--mc-a:#143a2e;--mc-b:#0c0c10">
+            <span class="mc-lang">KANNADA</span>
+            <span class="mc-status settled">Recently Settled</span>
+          </div>
+          <div class="mc-body"><div class="mc-title">GARUDA GALI</div><div class="mc-q">Final verdict is in. See who called it.</div></div>
+        </article>
+        <article class="mcard" data-status="soon">
+          <div class="mc-poster" style="--mc-a:#3a1414;--mc-b:#0c0c10">
+            <span class="mc-lang">TELUGU</span>
+            <span class="mc-status soon">Coming Soon</span>
+          </div>
+          <div class="mc-body"><div class="mc-title">RED SIGNAL</div><div class="mc-q">Will the announcement create hype?</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL / COMPETITION -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Bragging rights, formalized</div>
+        <h2>YOUR GROUP CHAT HAS OPINIONS.<br>NOW IT NEEDS A LEADERBOARD.</h2>
+      </div>
+
+      <div class="leaderboard">
+        <div class="lb-row"><span class="lb-rank">1</span><div class="lb-user"><div class="lb-handle">@cinemabuff</div><div class="lb-acc">92% accuracy</div></div><div class="lb-cred">4,820 CRED</div></div>
+        <div class="lb-row"><span class="lb-rank">2</span><div class="lb-user"><div class="lb-handle">@firstdayfirstshow</div><div class="lb-acc">89% accuracy</div></div><div class="lb-cred">4,510 CRED</div></div>
+        <div class="lb-row"><span class="lb-rank">3</span><div class="lb-user"><div class="lb-handle">@masscaller</div><div class="lb-acc">86% accuracy</div></div><div class="lb-cred">4,220 CRED</div></div>
+        <div class="lb-row you"><span class="lb-rank">14</span><div class="lb-user"><div class="lb-handle">YOU</div><div class="lb-acc">87% accuracy</div></div><div class="lb-cred">2,480 CRED</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="join">
+    <div class="container">
+      <h2 class="reveal">YOU ALREADY HAVE<br>THE OPINIONS.<span>NOW PROVE YOU KNOW CINEMA.</span></h2>
+      <p class="reveal">Call it early. Keep the receipts.</p>
+      <div class="actions reveal">
+        <a class="cta big" href="mailto:support.balconyapp@gmail.com?subject=Join Balcony">ENTER THE BALCONY</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -98,9 +365,12 @@
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
+      <a href="delete-account.html">Account Deletion</a>
+      <a href="mailto:support.balconyapp@gmail.com">Contact</a>
     </div>
   </div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
