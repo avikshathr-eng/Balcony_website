@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filmmaker Enquiry | Balcony</title>
+<meta name="description" content="Submit a film, propose an audience question, or request Balcony's audience insights, pre-release or post-release research.">
+<link rel="canonical" href="https://balconywebsite-2.vercel.app/enquire">
+<link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/balcony-icon.png" alt="Balcony app icon">
+      <span>BALCONY</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="filmmakers.html">For Filmmakers</a>
+      <a href="research/">Research</a>
+      <a class="cta" href="index.html#download">Download App</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page narrow">
+  <div class="container">
+    <div class="eyebrow">Filmmaker Enquiry</div>
+    <h1>Let's talk about your film.</h1>
+    <p class="lede">No account needed. Fill this in and we'll reach out from <strong>support.balconyapp@gmail.com</strong> &mdash; or your enquiry will open directly as an email to that address.</p>
+
+    <form class="enquiry-form" id="enquiryForm" novalidate>
+      <!-- Honeypot: hidden from real users, bots that autofill every field will trip it. -->
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="form-field">
+        <label for="enquiryType">Enquiry type</label>
+        <select id="enquiryType" name="enquiryType">
+          <option value="submit-film">Submit a movie</option>
+          <option value="ask-question">Submit an audience question</option>
+          <option value="audience-insights">Request audience insights</option>
+          <option value="pre-release">Request pre-release analytics</option>
+          <option value="post-release">Request post-release analytics</option>
+          <option value="promotion">Request film promotion</option>
+          <option value="general">General filmmaker enquiry</option>
+        </select>
+      </div>
+
+      <div class="form-row two">
+        <div class="form-field" id="field-name">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" maxlength="100" required>
+          <div class="form-error">Enter your name.</div>
+        </div>
+        <div class="form-field" id="field-email">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" maxlength="254" required>
+          <div class="form-error">Enter a valid email address.</div>
+        </div>
+      </div>
+
+      <div class="form-row two">
+        <div class="form-field">
+          <label for="role">Role</label>
+          <input type="text" id="role" name="role" maxlength="100" placeholder="Director, producer, marketing, distribution...">
+        </div>
+        <div class="form-field">
+          <label for="company">Production company <span class="optional">(optional)</span></label>
+          <input type="text" id="company" name="company" maxlength="120">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="project">Movie / project name <span class="optional">(optional)</span></label>
+        <input type="text" id="project" name="project" maxlength="150">
+      </div>
+
+      <!-- Submit a movie -->
+      <div class="conditional-fields" id="fields-submit-film" data-for="submit-film">
+        <div class="form-row two">
+          <div class="form-field">
+            <label for="filmTitle">Movie title</label>
+            <input type="text" id="filmTitle" name="filmTitle" maxlength="150">
+          </div>
+          <div class="form-field">
+            <label for="filmLanguage">Language</label>
+            <input type="text" id="filmLanguage" name="filmLanguage" maxlength="60">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="filmReleaseDate">Expected release date <span class="optional">(optional, if known)</span></label>
+          <input type="text" id="filmReleaseDate" name="filmReleaseDate" maxlength="60" placeholder="e.g. March 2027 or TBD">
+        </div>
+        <div class="form-field">
+          <label for="filmPosterLinks">Official poster / promotional asset links <span class="optional">(optional)</span></label>
+          <textarea id="filmPosterLinks" name="filmPosterLinks" rows="2"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="filmTrailerLinks">Official trailer / announcement links <span class="optional">(optional)</span></label>
+          <textarea id="filmTrailerLinks" name="filmTrailerLinks" rows="2"></textarea>
+        </div>
+      </div>
+
+      <!-- Submit an audience question -->
+      <div class="conditional-fields" id="fields-ask-question" data-for="ask-question">
+        <div class="form-field">
+          <label for="proposedQuestion">Proposed question</label>
+          <textarea id="proposedQuestion" name="proposedQuestion" rows="2"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="answerChoices">Suggested answer choices <span class="optional">(optional)</span></label>
+          <textarea id="answerChoices" name="answerChoices" rows="2" placeholder="e.g. Standalone / Two-part franchise"></textarea>
+        </div>
+        <div class="form-row two">
+          <div class="form-field">
+            <label for="relatedFilm">Related film <span class="optional">(optional)</span></label>
+            <input type="text" id="relatedFilm" name="relatedFilm" maxlength="150">
+          </div>
+          <div class="form-field">
+            <label for="researchObjective">Research objective <span class="optional">(optional)</span></label>
+            <input type="text" id="researchObjective" name="researchObjective" maxlength="150">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <div class="form-error">Tell us a bit about your enquiry.</div>
+      </div>
+
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+      <div class="actions" style="margin-top:4px">
+        <button type="submit" class="cta big" id="submitBtn">Send Enquiry</button>
+      </div>
+      <p class="form-hint">Submission does not guarantee publication, participation, commissioned research or favourable results. Both movie and question submissions are currently free; pricing may be introduced for commissioned services in the future.</p>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-row">
+    <div>&copy; 2026 Balcony. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="index.html#about">About Balcony</a>
+      <a href="mailto:support.balconyapp@gmail.com">Contact</a>
+      <a href="support.html">FAQ / Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="delete-account.html">Account Deletion</a>
+      <a href="https://balcony-android-waitlist.vercel.app/terms" target="_blank" rel="noopener">Rewards Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="enquire.js"></script>
+</body>
+</html>
