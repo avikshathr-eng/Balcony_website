@@ -370,61 +370,51 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
   .mobile-sticky-cta .cta{box-shadow:0 12px 30px rgba(0,0,0,.45)}
 }
 
-/* ---------- Scene One: popcorn opening ---------- */
-.opening{min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0 20px;text-align:center;position:relative}
-.opening h1{font-size:clamp(38px,8vw,78px);line-height:1;letter-spacing:-.04em;margin:18px 0 14px}
-.opening .opening-sub{font-size:19px;color:#d3d0ca;max-width:560px;margin:0 auto}
-.opening-skip{display:inline-flex;margin-top:30px;font-size:13px;color:#8e8a84;border-bottom:1px solid var(--line)}
+/* ---------- Scene One: cinematic photo hero ---------- */
+.opening-skip{display:inline-flex;margin-top:30px;font-size:13px;color:#d3d0ca;border-bottom:1px solid rgba(255,255,255,.3)}
 .opening-skip:hover{color:#fff}
 
-.popcorn-pin{height:260vh;position:relative}
+.popcorn-pin{height:240vh;position:relative}
 @media(max-width:700px){.popcorn-pin{height:190vh}}
 @media(prefers-reduced-motion:reduce){.popcorn-pin{height:auto}}
-.popcorn-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-@media(prefers-reduced-motion:reduce){.popcorn-stage{position:relative;height:auto;padding:60px 0}}
-.popcorn-scene{position:relative;width:min(560px,92vw);height:min(560px,70vh);display:flex;align-items:center;justify-content:center}
 
-.bucket{
-  width:min(220px,46vw);position:relative;z-index:2;
-  transform:translateY(calc(40px - var(--bucket-y,0) * 40px)) scale(calc(.9 + var(--bucket-y,0) * .1));
-  opacity:calc(.35 + var(--bucket-y,0) * .65);
-  transition:opacity .1s linear;
+.popcorn-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+@media(prefers-reduced-motion:reduce){.popcorn-stage{position:relative;height:auto;min-height:92vh}}
+
+.cinema-hero-bg{position:absolute;inset:0;overflow:hidden}
+.cinema-hero-bg img{
+  width:100%;height:100%;object-fit:cover;object-position:center 60%;
+  transform:scale(calc(1 + var(--dolly,0) * .16)) translateY(calc(var(--dolly,0) * -1.5%));
+  will-change:transform;
 }
-@media(prefers-reduced-motion:reduce){.bucket{transform:none;opacity:1}}
-.bucket svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
-
-.kernel{
-  position:absolute;left:50%;top:52%;width:var(--ksize,22px);height:var(--ksize,22px);border-radius:46% 54% 50% 50%/55% 50% 50% 45%;
-  background:radial-gradient(circle at 32% 28%, #fff6e2, #f0c869 55%, #caa24f 100%);
-  box-shadow:inset -3px -3px 6px rgba(0,0,0,.18);
-  transform:
-    translate(-50%,-50%)
-    translate(calc(var(--kx) * var(--explode,0) * 1px), calc((var(--ky) * var(--explode,0) - 60 * var(--float,0)) * 1px))
-    rotate(calc(var(--kr) * var(--explode,0) * 1deg))
-    scale(calc(1 - var(--fade,0) * .4));
-  opacity:calc(1 - var(--fade,0));
-  z-index:1;
+@media(prefers-reduced-motion:reduce){.cinema-hero-bg img{transform:scale(1.05)}}
+.cinema-hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(5,4,6,.55) 0%, rgba(5,4,6,.35) 32%, rgba(5,4,6,.55) 68%, rgba(5,4,6,.92) 100%),
+    linear-gradient(90deg, rgba(5,4,6,.5), rgba(5,4,6,.1) 40%, rgba(5,4,6,.1) 60%, rgba(5,4,6,.5));
 }
-@media(prefers-reduced-motion:reduce){.kernel{display:none}}
-@media(max-width:600px){.kernel.hide-on-mobile{display:none}}
 
+.cinema-hero-content{position:relative;z-index:3;text-align:center;padding:0 16px}
+.cinema-hero-content h1{font-size:clamp(36px,8vw,76px);line-height:1;letter-spacing:-.04em;margin:18px 0 14px;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+.cinema-hero-content .opening-sub{font-size:19px;color:#f2eee7;max-width:560px;margin:0 auto;text-shadow:0 4px 16px rgba(0,0,0,.5)}
+
+.cinema-hero-icons{position:absolute;inset:0;z-index:2;pointer-events:none}
 .kernel-icon{
-  position:absolute;left:50%;top:52%;transform-origin:center;
+  position:absolute;left:50%;top:50%;transform-origin:center;
   display:flex;flex-direction:column;align-items:center;gap:6px;
   opacity:var(--reveal,0);
-  transform:translate(-50%,-50%) translate(calc(var(--kx) * 1px), calc(var(--ky) * 1px)) scale(calc(.7 + var(--reveal,0) * .3));
-  pointer-events:none;
+  transform:translate(-50%,-50%) translate(calc(var(--kx) * 1px), calc(var(--ky) * 1px + (1 - var(--reveal,0)) * 30px));
 }
-.kernel-icon .ki-emoji{font-size:26px}
-.kernel-icon .ki-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#f2eee7;font-weight:700;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){
-  .kernel-icon{opacity:1;transform:translate(-50%,-50%)}
-}
+.kernel-icon .ki-emoji{font-size:28px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.kernel-icon .ki-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#f2eee7;font-weight:700;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+@media(prefers-reduced-motion:reduce){.kernel-icon{opacity:1;transform:translate(-50%,-50%)}}
 @media(max-width:700px){.kernel-icon .ki-label{display:none}}
+@media(max-width:600px){.kernel-icon.hide-on-mobile{display:none}}
 
-.popcorn-static{display:none;text-align:center}
+.popcorn-static{display:none;text-align:center;position:relative;z-index:3}
 @media(prefers-reduced-motion:reduce){
-  .popcorn-static{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:center;max-width:480px;margin:0 auto}
+  .popcorn-static{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:center;max-width:480px;margin:18px auto 0}
 }
 
 /* ---------- Scene Two: Varanasi prediction ---------- */

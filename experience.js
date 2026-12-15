@@ -31,6 +31,23 @@
         scrollTrigger: { trigger: el, start: "top 88%" },
       });
     });
+
+    // Per-section "moving item": as the Varanasi section becomes the
+    // scroll context, its poster is the thing that moves — a slow
+    // scroll-scrubbed push-in, not an on-load animation.
+    var posterWrap = document.querySelector(".film-poster-wrap img");
+    if (posterWrap) {
+      gsap.fromTo(
+        posterWrap,
+        { scale: 1.12, yPercent: -4 },
+        {
+          scale: 1,
+          yPercent: 0,
+          ease: "none",
+          scrollTrigger: { trigger: "#predict", start: "top bottom", end: "top 30%", scrub: true },
+        }
+      );
+    }
   }
 
   /* ---------- Mobile sticky download CTA ---------- */
@@ -69,7 +86,7 @@
      stylesheet turns into transforms.
      ===================================================================== */
   var pin = document.getElementById("popcornPin");
-  var scene = document.getElementById("popcornScene");
+  var stage = document.getElementById("popcornStage");
 
   function clamp01(n) {
     return Math.max(0, Math.min(1, n));
@@ -79,7 +96,7 @@
     return clamp01((p - start) / (end - start));
   }
 
-  if (pin && scene && !reduceMotion) {
+  if (pin && stage && !reduceMotion) {
     var ticking = false;
 
     function update() {
@@ -88,11 +105,11 @@
       var scrollable = rect.height - window.innerHeight;
       var progress = scrollable > 0 ? clamp01(-rect.top / scrollable) : 0;
 
-      scene.style.setProperty("--bucket-y", remap(progress, 0, 0.25));
-      scene.style.setProperty("--float", remap(progress, 0.25, 0.5));
-      scene.style.setProperty("--explode", remap(progress, 0.5, 0.78));
-      scene.style.setProperty("--reveal", remap(progress, 0.8, 1));
-      scene.style.setProperty("--fade", remap(progress, 0.82, 1));
+      // Continuous slow push-in on the background photo for the whole
+      // pinned scroll (the "camera movement"); icons settle into place
+      // and fade in during the back half of the scroll.
+      stage.style.setProperty("--dolly", progress);
+      stage.style.setProperty("--reveal", remap(progress, 0.55, 0.92));
     }
 
     function onScroll() {
