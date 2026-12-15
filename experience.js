@@ -2,6 +2,64 @@
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  if (hasGsap) window.gsap.registerPlugin(window.ScrollTrigger);
+
+  /* =====================================================================
+     Premium scroll reveals (GSAP where available, instant otherwise —
+     never permanently hidden if the CDN fails to load or is blocked)
+     ===================================================================== */
+  if (hasGsap && !reduceMotion) {
+    var heroItems = document.querySelectorAll(".gsap-hero > *");
+    if (heroItems.length) {
+      gsap.from(heroItems, {
+        opacity: 0,
+        y: 26,
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.12,
+        delay: 0.1,
+      });
+    }
+
+    document.querySelectorAll(".gsap-reveal").forEach(function (el) {
+      gsap.from(el, {
+        opacity: 0,
+        y: 24,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 88%" },
+      });
+    });
+  }
+
+  /* ---------- Mobile sticky download CTA ---------- */
+  var stickyCta = document.getElementById("mobileStickyCta");
+  var heroSection = document.querySelector(".opening");
+  var footerEl = document.querySelector(".footer");
+  if (stickyCta && heroSection) {
+    var pastHero = false;
+    var overFooter = false;
+    var heroObs = new IntersectionObserver(
+      function (entries) {
+        pastHero = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+        stickyCta.classList.toggle("show", pastHero && !overFooter);
+      },
+      { threshold: 0 }
+    );
+    heroObs.observe(heroSection);
+
+    if (footerEl) {
+      var footerObs = new IntersectionObserver(
+        function (entries) {
+          overFooter = entries[0].isIntersecting;
+          stickyCta.classList.toggle("show", pastHero && !overFooter);
+        },
+        { threshold: 0 }
+      );
+      footerObs.observe(footerEl);
+    }
+  }
 
   /* =====================================================================
      SCENE ONE — scroll-driven popcorn opening
@@ -217,7 +275,13 @@
           b.classList.add("voted");
           if (idx === chosenIdx) b.classList.add("my-vote");
           var fill = b.querySelector(".pob-fill");
-          if (fill) fill.style.width = opt.pct + "%";
+          if (fill) {
+            if (hasGsap && !reduceMotion) {
+              gsap.to(fill, { width: opt.pct + "%", duration: 0.9, ease: "power3.out", delay: idx * 0.06 });
+            } else {
+              fill.style.width = opt.pct + "%";
+            }
+          }
         });
         if (insightEl) insightEl.style.display = "block";
         if (nextBtn) nextBtn.disabled = false;

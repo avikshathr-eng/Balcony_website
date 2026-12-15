@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Balcony | Movies End. The Conversation Doesn't.</title>
-<meta name="description" content="Balcony is an interactive cinema prediction game. Discover movies, make your call, compete on the leaderboard, and join the weekly Balcony 3 conversation — all in one app for movie lovers and filmmakers.">
+<title>Balcony | You Watch Movies. Now Play Them.</title>
+<meta name="description" content="Balcony is an interactive cinema prediction game. Predict movie verdicts, challenge your instincts, and compete with cinema lovers — download free on the App Store.">
 <link rel="canonical" href="https://balconywebsite-2.vercel.app/">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="assets/favicon.png">
@@ -14,13 +14,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Balcony">
 <meta property="og:url" content="https://balconywebsite-2.vercel.app/">
-<meta property="og:title" content="Balcony | Movies End. The Conversation Doesn't.">
-<meta property="og:description" content="Discover movies, make your call, and join the weekly Balcony 3 conversation. Play Balcony before everyone else does.">
+<meta property="og:title" content="Balcony | You Watch Movies. Now Play Them.">
+<meta property="og:description" content="Predict movie verdicts, challenge your instincts, and compete with cinema lovers. Download Balcony free.">
 <meta property="og:image" content="https://balconywebsite-2.vercel.app/assets/balcony-icon.png">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Balcony | Movies End. The Conversation Doesn't.">
-<meta name="twitter:description" content="Discover movies, make your call, and join the weekly Balcony 3 conversation.">
+<meta name="twitter:title" content="Balcony | You Watch Movies. Now Play Them.">
+<meta name="twitter:description" content="Predict movie verdicts, challenge your instincts, and compete with cinema lovers.">
 <meta name="twitter:image" content="https://balconywebsite-2.vercel.app/assets/balcony-icon.png">
 
 <script type="application/ld+json">
@@ -61,13 +61,31 @@
 
   <!-- ================= SCENE ONE — OPENING ================= -->
   <section class="opening">
-    <div class="container">
-      <div class="eyebrow" style="justify-content:center">For people who always have a take</div>
-      <h1>Movies end.<br>The conversation doesn't.</h1>
-      <p class="opening-sub">What if the audience could play too?</p>
+    <div class="container gsap-hero">
+      <div class="eyebrow" style="justify-content:center">The prediction game for movie lovers</div>
+      <h1>You watch movies.<br>Now play them.</h1>
+      <p class="opening-sub">Predict movie verdicts. Challenge your instincts. Compete with cinema lovers.</p>
+      <div class="actions" style="justify-content:center;margin-top:30px">
+        <a class="cta big" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
+        <a class="cta secondary big" href="#predict">Play a Demo</a>
+      </div>
+      <div class="download-row" style="justify-content:center;margin-top:18px">
+        <a class="store-btn" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">
+          <span class="sb-eyebrow">Download on the</span>
+          <span class="sb-label">Apple App Store</span>
+        </a>
+        <a class="store-btn android" href="https://balcony-android-waitlist.vercel.app" target="_blank" rel="noopener">
+          <span class="sb-eyebrow">Android &middot; closed testing</span>
+          <span class="sb-label">Join the Waitlist</span>
+        </a>
+      </div>
       <a class="opening-skip" href="#predict">Skip the intro, make a call ↓</a>
     </div>
   </section>
+
+  <div class="mobile-sticky-cta" id="mobileStickyCta">
+    <a class="cta block" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
+  </div>
 
   <div class="popcorn-pin" id="popcornPin">
     <div class="popcorn-stage">
@@ -147,10 +165,10 @@
       </div>
 
       <div class="film-grid">
-        <div class="film-poster-wrap reveal">
+        <div class="film-poster-wrap gsap-reveal">
           <img src="assets/varanasi/varanasi-poster.jpg" alt="Varanasi teaser poster, featuring Mahesh Babu as Rudhra">
         </div>
-        <div class="film-meta reveal">
+        <div class="film-meta gsap-reveal">
           <div class="fm-title">VARANASI</div>
           <p class="fm-credits">Directed by S. S. Rajamouli<br>Starring Mahesh Babu, Priyanka Chopra Jonas, Prithviraj Sukumaran</p>
           <span class="fm-year">2027</span>
@@ -210,10 +228,14 @@
         <p class="scene-sub">Three cinema questions. See how your take compares.</p>
       </div>
 
-      <div class="poll-shell reveal">
+      <div class="poll-shell gsap-reveal">
         <div class="poll-progress" id="pollProgress"><span></span><span></span><span></span></div>
         <div class="poll-card" id="pollCard"></div>
         <p class="sim-note" style="display:flex;margin:16px auto 0;width:max-content">Simulated distribution for demonstration — not real audience data</p>
+      </div>
+
+      <div class="actions gsap-reveal" style="justify-content:center;margin-top:30px">
+        <a class="cta" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony to Vote for Real</a>
       </div>
     </div>
   </section>
@@ -228,18 +250,18 @@
       </div>
 
       <div class="loop-row">
-        <div class="loop-stage reveal"><div class="ls-icon">🔎</div><div class="ls-label">Discover</div><div class="ls-sub">New films and promotional updates, as they happen.</div></div>
+        <div class="loop-stage gsap-reveal"><div class="ls-icon">🔎</div><div class="ls-label">Discover</div><div class="ls-sub">New films and promotional updates, as they happen.</div></div>
         <div class="loop-arrow">→</div>
-        <div class="loop-stage reveal"><div class="ls-icon">🎯</div><div class="ls-label">Predict</div><div class="ls-sub">Call it Positive, Mixed or Negative before the deadline.</div></div>
+        <div class="loop-stage gsap-reveal"><div class="ls-icon">🎯</div><div class="ls-label">Predict</div><div class="ls-sub">Call it Positive, Mixed or Negative before the deadline.</div></div>
         <div class="loop-arrow">→</div>
-        <div class="loop-stage reveal"><div class="ls-icon">⏳</div><div class="ls-label">Await Verdict</div><div class="ls-sub">Balcony settles the outcome using its verdict methodology.</div></div>
+        <div class="loop-stage gsap-reveal"><div class="ls-icon">⏳</div><div class="ls-label">Await Verdict</div><div class="ls-sub">Balcony settles the outcome using its verdict methodology.</div></div>
         <div class="loop-arrow">→</div>
-        <div class="loop-stage reveal"><div class="ls-icon">⭐</div><div class="ls-label">Earn Points</div><div class="ls-sub">Build your record, unlock badges, climb the leaderboard.</div></div>
+        <div class="loop-stage gsap-reveal"><div class="ls-icon">⭐</div><div class="ls-label">Earn Points</div><div class="ls-sub">Build your record, unlock badges, climb the leaderboard.</div></div>
         <div class="loop-arrow">→</div>
-        <div class="loop-stage reveal"><div class="ls-icon">🔁</div><div class="ls-label">Compete Again</div><div class="ls-sub">A new movie, a new call, every week.</div></div>
+        <div class="loop-stage gsap-reveal"><div class="ls-icon">🔁</div><div class="ls-label">Compete Again</div><div class="ls-sub">A new movie, a new call, every week.</div></div>
       </div>
 
-      <div class="loop-shot reveal">
+      <div class="loop-shot gsap-reveal">
         <img src="assets/screenshots/balcony3-examples.jpg" alt="Real Balcony app screenshot showing a Balcony 3 weekly poll">
       </div>
     </div>
@@ -254,13 +276,13 @@
         <p class="scene-sub">The same predictions and polls that make Balcony fun to play can become structured signal for the people making the movie.</p>
       </div>
 
-      <div class="insight-flow reveal" aria-hidden="true">
+      <div class="insight-flow gsap-reveal" aria-hidden="true">
         <div class="if-node">🎯</div><div class="if-node">🗳️</div><div class="if-node">⭐</div>
         <span class="insight-arrow">→</span>
         <div class="if-node">📊</div>
       </div>
 
-      <div class="dash-card reveal">
+      <div class="dash-card gsap-reveal">
         <div class="dash-head">
           <h3>Sample Filmmaker Dashboard</h3>
           <span class="sim-note">Illustrative data</span>
@@ -303,13 +325,13 @@
         <h2>Bringing audiences and filmmakers closer.</h2>
       </div>
       <div class="sides-grid">
-        <div class="side-card lover reveal">
+        <div class="side-card lover gsap-reveal">
           <div class="sc-eyebrow">For Movie Lovers</div>
           <h3>Cinema is no longer a spectator sport.</h3>
           <p>Discover films, make predictions, challenge your instincts and compete with other fans &mdash; all for free.</p>
           <div class="actions"><a class="cta" href="#download">Download Balcony</a></div>
         </div>
-        <div class="side-card filmmaker reveal">
+        <div class="side-card filmmaker gsap-reveal">
           <div class="sc-eyebrow">For Filmmakers</div>
           <h3>Understand the conversation before the credits roll.</h3>
           <p>Ask audiences questions, understand preferences, and explore structured feedback through Balcony's research services.</p>
@@ -322,8 +344,8 @@
   <!-- ================= DOWNLOAD CLOSE ================= -->
   <section class="final-cta" id="download">
     <div class="container">
-      <h2 class="reveal">The next movie is yours to call.</h2>
-      <div class="download-row reveal" style="justify-content:center">
+      <h2 class="gsap-reveal">The next movie is yours to call.</h2>
+      <div class="download-row gsap-reveal" style="justify-content:center">
         <a class="store-btn" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">
           <span class="sb-eyebrow">Download on the</span>
           <span class="sb-label">Apple App Store</span>
@@ -333,7 +355,7 @@
           <span class="sb-label">Join the Waitlist</span>
         </a>
       </div>
-      <p class="store-note reveal" style="margin-left:auto;margin-right:auto">Balcony for Android is not yet publicly available on Google Play. The link above joins our early-access waitlist and may lead to a closed-testing invitation.</p>
+      <p class="store-note gsap-reveal" style="margin-left:auto;margin-right:auto">Balcony for Android is not yet publicly available on Google Play. The link above joins our early-access waitlist and may lead to a closed-testing invitation.</p>
     </div>
   </section>
 
@@ -354,7 +376,9 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="script.js"></script>
-<script src="experience.js"></script>
+<script src="experience.js" defer></script>
 </body>
 </html>

@@ -358,6 +358,18 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
 .scene-head .scene-sub{font-size:16px;color:#b8b3ad;line-height:1.7}
 .sim-note{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8e8a84;border:1px dashed var(--line);border-radius:999px;padding:5px 12px}
 
+/* ---------- Mobile sticky download CTA ---------- */
+.mobile-sticky-cta{display:none}
+@media(max-width:700px){
+  .mobile-sticky-cta{
+    display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:35;
+    opacity:0;transform:translateY(16px);pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .mobile-sticky-cta.show{opacity:1;transform:translateY(0);pointer-events:auto}
+  .mobile-sticky-cta .cta{box-shadow:0 12px 30px rgba(0,0,0,.45)}
+}
+
 /* ---------- Scene One: popcorn opening ---------- */
 .opening{min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0 20px;text-align:center;position:relative}
 .opening h1{font-size:clamp(38px,8vw,78px);line-height:1;letter-spacing:-.04em;margin:18px 0 14px}
