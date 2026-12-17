@@ -2,81 +2,6 @@
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
-  if (hasGsap) window.gsap.registerPlugin(window.ScrollTrigger);
-
-  /* =====================================================================
-     Premium scroll reveals (GSAP where available, instant otherwise —
-     never permanently hidden if the CDN fails to load or is blocked)
-     ===================================================================== */
-  if (hasGsap && !reduceMotion) {
-    var heroItems = document.querySelectorAll(".gsap-hero > *");
-    if (heroItems.length) {
-      gsap.from(heroItems, {
-        opacity: 0,
-        y: 26,
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.12,
-        delay: 0.1,
-      });
-    }
-
-    document.querySelectorAll(".gsap-reveal").forEach(function (el) {
-      gsap.from(el, {
-        opacity: 0,
-        y: 24,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 88%" },
-      });
-    });
-
-    // Per-section "moving item": as the Varanasi section becomes the
-    // scroll context, its poster is the thing that moves — a slow
-    // scroll-scrubbed push-in, not an on-load animation.
-    var posterWrap = document.querySelector(".film-poster-wrap img");
-    if (posterWrap) {
-      gsap.fromTo(
-        posterWrap,
-        { scale: 1.12, yPercent: -4 },
-        {
-          scale: 1,
-          yPercent: 0,
-          ease: "none",
-          scrollTrigger: { trigger: "#predict", start: "top bottom", end: "top 30%", scrub: true },
-        }
-      );
-    }
-  }
-
-  /* ---------- Mobile sticky download CTA ---------- */
-  var stickyCta = document.getElementById("mobileStickyCta");
-  var heroSection = document.querySelector(".opening");
-  var footerEl = document.querySelector(".footer");
-  if (stickyCta && heroSection) {
-    var pastHero = false;
-    var overFooter = false;
-    var heroObs = new IntersectionObserver(
-      function (entries) {
-        pastHero = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
-        stickyCta.classList.toggle("show", pastHero && !overFooter);
-      },
-      { threshold: 0 }
-    );
-    heroObs.observe(heroSection);
-
-    if (footerEl) {
-      var footerObs = new IntersectionObserver(
-        function (entries) {
-          overFooter = entries[0].isIntersecting;
-          stickyCta.classList.toggle("show", pastHero && !overFooter);
-        },
-        { threshold: 0 }
-      );
-      footerObs.observe(footerEl);
-    }
-  }
 
   /* =====================================================================
      SCENE ONE — scroll-driven popcorn opening
@@ -86,7 +11,7 @@
      stylesheet turns into transforms.
      ===================================================================== */
   var pin = document.getElementById("popcornPin");
-  var stage = document.getElementById("popcornStage");
+  var scene = document.getElementById("popcornScene");
 
   function clamp01(n) {
     return Math.max(0, Math.min(1, n));
@@ -96,7 +21,7 @@
     return clamp01((p - start) / (end - start));
   }
 
-  if (pin && stage && !reduceMotion) {
+  if (pin && scene && !reduceMotion) {
     var ticking = false;
 
     function update() {
@@ -105,11 +30,11 @@
       var scrollable = rect.height - window.innerHeight;
       var progress = scrollable > 0 ? clamp01(-rect.top / scrollable) : 0;
 
-      // Continuous slow push-in on the background photo for the whole
-      // pinned scroll (the "camera movement"); icons settle into place
-      // and fade in during the back half of the scroll.
-      stage.style.setProperty("--dolly", progress);
-      stage.style.setProperty("--reveal", remap(progress, 0.55, 0.92));
+      scene.style.setProperty("--bucket-y", remap(progress, 0, 0.25));
+      scene.style.setProperty("--float", remap(progress, 0.25, 0.5));
+      scene.style.setProperty("--explode", remap(progress, 0.5, 0.78));
+      scene.style.setProperty("--reveal", remap(progress, 0.8, 1));
+      scene.style.setProperty("--fade", remap(progress, 0.82, 1));
     }
 
     function onScroll() {
@@ -292,13 +217,7 @@
           b.classList.add("voted");
           if (idx === chosenIdx) b.classList.add("my-vote");
           var fill = b.querySelector(".pob-fill");
-          if (fill) {
-            if (hasGsap && !reduceMotion) {
-              gsap.to(fill, { width: opt.pct + "%", duration: 0.9, ease: "power3.out", delay: idx * 0.06 });
-            } else {
-              fill.style.width = opt.pct + "%";
-            }
-          }
+          if (fill) fill.style.width = opt.pct + "%";
         });
         if (insightEl) insightEl.style.display = "block";
         if (nextBtn) nextBtn.disabled = false;
