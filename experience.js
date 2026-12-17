@@ -4,14 +4,15 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =====================================================================
-     SCENE ONE — scroll-driven popcorn opening
+     SCENE ONE — theater seat to screen
      Normal document scroll only (no preventDefault / scroll hijacking).
      Progress 0→1 across the tall .popcorn-pin container; a sticky inner
-     stage reads that progress and drives CSS custom properties that the
-     stylesheet turns into transforms.
+     stage reads that progress and drives CSS custom properties: a
+     continuous dolly-zoom toward the screen, then the next movie fades
+     in where the screen sits, late in the scroll.
      ===================================================================== */
   var pin = document.getElementById("popcornPin");
-  var scene = document.getElementById("popcornScene");
+  var stage = document.getElementById("popcornStage");
 
   function clamp01(n) {
     return Math.max(0, Math.min(1, n));
@@ -21,7 +22,7 @@
     return clamp01((p - start) / (end - start));
   }
 
-  if (pin && scene && !reduceMotion) {
+  if (pin && stage && !reduceMotion) {
     var ticking = false;
 
     function update() {
@@ -30,11 +31,8 @@
       var scrollable = rect.height - window.innerHeight;
       var progress = scrollable > 0 ? clamp01(-rect.top / scrollable) : 0;
 
-      scene.style.setProperty("--bucket-y", remap(progress, 0, 0.25));
-      scene.style.setProperty("--float", remap(progress, 0.25, 0.5));
-      scene.style.setProperty("--explode", remap(progress, 0.5, 0.78));
-      scene.style.setProperty("--reveal", remap(progress, 0.8, 1));
-      scene.style.setProperty("--fade", remap(progress, 0.82, 1));
+      stage.style.setProperty("--dolly", progress);
+      stage.style.setProperty("--reveal", remap(progress, 0.6, 0.95));
     }
 
     function onScroll() {
@@ -48,6 +46,36 @@
     window.addEventListener("resize", onScroll, { passive: true });
     update();
   }
+
+  /* ---------- Mobile sticky download CTA ---------- */
+  (function () {
+    var stickyCta = document.getElementById("mobileStickyCta");
+    var heroSection = document.querySelector(".opening");
+    var footerEl = document.querySelector(".footer");
+    if (!stickyCta || !heroSection) return;
+
+    var pastHero = false;
+    var overFooter = false;
+    var heroObs = new IntersectionObserver(
+      function (entries) {
+        pastHero = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+        stickyCta.classList.toggle("show", pastHero && !overFooter);
+      },
+      { threshold: 0 }
+    );
+    heroObs.observe(heroSection);
+
+    if (footerEl) {
+      var footerObs = new IntersectionObserver(
+        function (entries) {
+          overFooter = entries[0].isIntersecting;
+          stickyCta.classList.toggle("show", pastHero && !overFooter);
+        },
+        { threshold: 0 }
+      );
+      footerObs.observe(footerEl);
+    }
+  })();
 
   /* =====================================================================
      SCENE TWO — Varanasi prediction demo (configurable)

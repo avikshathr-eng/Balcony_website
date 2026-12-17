@@ -64,86 +64,78 @@
     <div class="container">
       <div class="eyebrow" style="justify-content:center">For people who always have a take</div>
       <h1>The movie doesn't start at your seat.<br>It starts long before.</h1>
-      <p class="opening-sub">What if the audience could play too?</p>
+      <p class="opening-sub">Balcony is a prediction game for movie lovers: call a movie's verdict — Positive, Mixed or Negative — before it releases, earn points when you're right, and climb the leaderboard.</p>
+      <div class="actions" style="justify-content:center;margin-top:28px">
+        <a class="cta big" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
+        <a class="cta secondary big" href="#predict">Play a Demo</a>
+      </div>
+      <div class="download-row" style="justify-content:center;margin-top:16px">
+        <a class="store-btn" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">
+          <span class="sb-eyebrow">Download on the</span>
+          <span class="sb-label">Apple App Store</span>
+        </a>
+        <a class="store-btn android" href="https://balcony-android-waitlist.vercel.app" target="_blank" rel="noopener">
+          <span class="sb-eyebrow">Android &middot; closed testing</span>
+          <span class="sb-label">Join the Waitlist</span>
+        </a>
+      </div>
       <a class="opening-skip" href="#predict">Skip the intro, make a call ↓</a>
     </div>
   </section>
 
+  <div class="mobile-sticky-cta" id="mobileStickyCta">
+    <a class="cta block" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
+  </div>
+
   <div class="popcorn-pin" id="popcornPin">
-    <div class="popcorn-stage">
-      <div class="popcorn-scene" id="popcornScene" aria-hidden="true">
-        <div class="bucket">
-          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <clipPath id="bucketClip">
-                <path d="M38,58 L162,58 L140,212 L60,212 Z"></path>
-              </clipPath>
-            </defs>
-            <g clip-path="url(#bucketClip)">
-              <rect x="38" y="58" width="124" height="160" fill="#f7f2ea"></rect>
-              <rect x="38" y="58" width="18" height="160" fill="#ff3658"></rect>
-              <rect x="74" y="58" width="18" height="160" fill="#ff3658"></rect>
-              <rect x="110" y="58" width="18" height="160" fill="#ff3658"></rect>
-              <rect x="146" y="58" width="18" height="160" fill="#ff3658"></rect>
-            </g>
-            <path d="M38,58 L162,58 L140,212 L60,212 Z" fill="none" stroke="#0f0f14" stroke-width="3"></path>
-            <path d="M30,58 Q50,42 70,58 Q90,42 110,58 Q130,42 150,58 Q170,42 170,58 L162,58 L38,58 Z" fill="#f0c869" stroke="#0f0f14" stroke-width="3" stroke-linejoin="round"></path>
-          </svg>
-        </div>
+    <div class="popcorn-stage" id="popcornStage">
+      <div class="cinema-hero-bg" aria-hidden="true">
+        <img src="assets/hero/cinema-popcorn.jpg" alt="" loading="eager">
+      </div>
+      <div class="cinema-hero-overlay" aria-hidden="true"></div>
 
-        <!-- Plain kernels: float upward, then scatter outward on explosion -->
-        <div class="kernel" style="--kx:-120;--ky:-180;--kr:140;--ksize:20px"></div>
-        <div class="kernel" style="--kx:-70;--ky:-230;--kr:-90;--ksize:24px"></div>
-        <div class="kernel" style="--kx:-10;--ky:-260;--kr:60;--ksize:18px"></div>
-        <div class="kernel" style="--kx:60;--ky:-235;--kr:-120;--ksize:22px"></div>
-        <div class="kernel" style="--kx:120;--ky:-175;--kr:100;--ksize:20px"></div>
-        <div class="kernel" style="--kx:-150;--ky:-60;--kr:-60;--ksize:18px"></div>
-        <div class="kernel" style="--kx:150;--ky:-60;--kr:80;--ksize:18px"></div>
-        <div class="kernel" style="--kx:-100;--ky:20;--kr:30;--ksize:16px"></div>
-        <div class="kernel" style="--kx:100;--ky:20;--kr:-40;--ksize:16px"></div>
-        <div class="kernel" style="--kx:0;--ky:-120;--kr:160;--ksize:20px"></div>
-        <div class="kernel" style="--kx:-40;--ky:-140;--kr:-30;--ksize:16px"></div>
-        <div class="kernel" style="--kx:40;--ky:-140;--kr:50;--ksize:16px"></div>
-        <div class="kernel hide-on-mobile" style="--kx:-180;--ky:-140;--kr:70;--ksize:18px"></div>
-        <div class="kernel hide-on-mobile" style="--kx:180;--ky:-140;--kr:-70;--ksize:18px"></div>
-
-        <!-- Icon kernels: fade in near the end, representing the product -->
-        <div class="kernel-icon" style="--kx:-150;--ky:-220">
-          <span class="ki-emoji">🎯</span><span class="ki-label">Predictions</span>
-        </div>
-        <div class="kernel-icon" style="--kx:150;--ky:-220">
-          <span class="ki-emoji">🎟️</span><span class="ki-label">Movie Tickets</span>
-        </div>
-        <div class="kernel-icon" style="--kx:-190;--ky:-40">
-          <span class="ki-emoji">⭐</span><span class="ki-label">Points</span>
-        </div>
-        <div class="kernel-icon" style="--kx:190;--ky:-40">
-          <span class="ki-emoji">🏅</span><span class="ki-label">Badges</span>
-        </div>
-        <div class="kernel-icon" style="--kx:-80;--ky:-280">
-          <span class="ki-emoji">🗳️</span><span class="ki-label">Polls</span>
-        </div>
-        <div class="kernel-icon" style="--kx:80;--ky:-280">
-          <span class="ki-emoji">📊</span><span class="ki-label">Audience Insights</span>
-        </div>
+      <div class="screen-reveal" id="screenReveal" aria-hidden="true">
+        <img src="assets/varanasi/varanasi-poster.jpg" alt="">
+        <p>Now Calling: Varanasi</p>
       </div>
 
-      <!-- Reduced-motion fallback: same information, no animation -->
+      <!-- Reduced-motion fallback: same idea, no scroll-driven motion -->
       <div class="popcorn-static container">
-        <span class="ki-emoji">🎯</span><span class="ki-emoji">🎟️</span><span class="ki-emoji">⭐</span>
-        <span class="ki-emoji">🏅</span><span class="ki-emoji">🗳️</span><span class="ki-emoji">📊</span>
-        <p style="width:100%;color:#8e8a84;font-size:13px;margin-top:8px">Predictions · Movie Tickets · Points · Badges · Polls · Audience Insights</p>
+        <p>Scroll to follow the journey from your seat to the screen — then make your call.</p>
       </div>
     </div>
   </div>
+
+  <!-- ================= HOW IT WORKS — plain and upfront ================= -->
+  <section class="scene tight" id="how">
+    <div class="container">
+      <div class="scene-head">
+        <div class="eyebrow" style="justify-content:center">How Balcony Works</div>
+        <h2>Three steps. That's it.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="s-num">01</div>
+          <div><h3>Make your call</h3><p>Before a movie releases, predict how it'll land: Positive, Mixed or Negative.</p></div>
+        </div>
+        <div class="step reveal">
+          <div class="s-num">02</div>
+          <div><h3>Watch it play out</h3><p>Follow the movie to release and see Balcony settle the final verdict.</p></div>
+        </div>
+        <div class="step reveal">
+          <div class="s-num">03</div>
+          <div><h3>Earn points, climb the board</h3><p>Right calls earn points. Build a streak, unlock badges, climb the leaderboard.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= SCENE TWO — VARANASI PREDICTION ================= -->
   <section class="scene feature-film" id="predict">
     <div class="container">
       <div class="scene-head">
-        <div class="eyebrow" style="justify-content:center">Make Your Call</div>
-        <h2>The biggest stories begin long before release.</h2>
-        <p class="scene-sub">The hype is real. But what's your call?</p>
+        <div class="eyebrow" style="justify-content:center">Try It Now</div>
+        <h2>Here's a real one. What's your call?</h2>
       </div>
 
       <div class="film-grid">
@@ -215,106 +207,20 @@
         <div class="poll-card" id="pollCard"></div>
         <p class="sim-note" style="display:flex;margin:16px auto 0;width:max-content">Simulated distribution for demonstration — not real audience data</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ================= SCENE FOUR — GAME LOOP ================= -->
-  <section class="scene" id="how">
-    <div class="container">
-      <div class="scene-head">
-        <div class="eyebrow" style="justify-content:center">How Balcony Works</div>
-        <h2>Watch. Predict. Compete. Repeat.</h2>
-        <p class="scene-sub">Balcony follows a movie through its whole lifecycle &mdash; not just opening weekend.</p>
-      </div>
-
-      <div class="loop-row">
-        <div class="loop-stage reveal"><div class="ls-icon">🔎</div><div class="ls-label">Discover</div><div class="ls-sub">New films and promotional updates, as they happen.</div></div>
-        <div class="loop-arrow">→</div>
-        <div class="loop-stage reveal"><div class="ls-icon">🎯</div><div class="ls-label">Predict</div><div class="ls-sub">Call it Positive, Mixed or Negative before the deadline.</div></div>
-        <div class="loop-arrow">→</div>
-        <div class="loop-stage reveal"><div class="ls-icon">⏳</div><div class="ls-label">Await Verdict</div><div class="ls-sub">Balcony settles the outcome using its verdict methodology.</div></div>
-        <div class="loop-arrow">→</div>
-        <div class="loop-stage reveal"><div class="ls-icon">⭐</div><div class="ls-label">Earn Points</div><div class="ls-sub">Build your record, unlock badges, climb the leaderboard.</div></div>
-        <div class="loop-arrow">→</div>
-        <div class="loop-stage reveal"><div class="ls-icon">🔁</div><div class="ls-label">Compete Again</div><div class="ls-sub">A new movie, a new call, every week.</div></div>
-      </div>
-
-      <div class="loop-shot reveal">
-        <img src="assets/screenshots/balcony3-examples.jpg" alt="Real Balcony app screenshot showing a Balcony 3 weekly poll">
+      <div class="actions reveal" style="justify-content:center;margin-top:30px">
+        <a class="cta" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony to Vote for Real</a>
       </div>
     </div>
   </section>
 
-  <!-- ================= SCENE FIVE — AUDIENCE INTELLIGENCE ================= -->
-  <section class="scene" id="insights">
+  <!-- ================= FILMMAKER ADD-ON (brief, secondary) ================= -->
+  <section class="scene tight">
     <div class="container">
-      <div class="scene-head">
-        <div class="eyebrow" style="justify-content:center">For Filmmakers</div>
-        <h2>Behind every prediction is an insight.</h2>
-        <p class="scene-sub">The same predictions and polls that make Balcony fun to play can become structured signal for the people making the movie.</p>
-      </div>
-
-      <div class="insight-flow reveal" aria-hidden="true">
-        <div class="if-node">🎯</div><div class="if-node">🗳️</div><div class="if-node">⭐</div>
-        <span class="insight-arrow">→</span>
-        <div class="if-node">📊</div>
-      </div>
-
-      <div class="dash-card reveal">
-        <div class="dash-head">
-          <h3>Sample Filmmaker Dashboard</h3>
-          <span class="sim-note">Illustrative data</span>
-        </div>
-        <div class="dash-grid">
-          <div class="dash-metric">
-            <div class="dm-label">Pre-release sentiment <span class="capability-tag hypothesis">Future capability</span></div>
-            <div class="dm-bar"><span data-value="62"></span></div>
-            <div class="dm-value">62% positive interest (illustrative)</div>
-          </div>
-          <div class="dash-metric">
-            <div class="dm-label">Trailer &amp; promotional interest <span class="capability-tag hypothesis">Future capability</span></div>
-            <div class="dm-bar"><span data-value="74"></span></div>
-            <div class="dm-value">High engagement vs. prior campaign (illustrative)</div>
-          </div>
-          <div class="dash-metric">
-            <div class="dm-label">Theatrical vs. streaming preference <span class="capability-tag available">Available today via polls</span></div>
-            <div class="dm-bar"><span data-value="58"></span></div>
-            <div class="dm-value">58% prefer theatrical for this title (illustrative)</div>
-          </div>
-          <div class="dash-metric">
-            <div class="dm-label">Title &amp; concept preference <span class="capability-tag available">Available today via polls</span></div>
-            <div class="dm-bar"><span data-value="43"></span></div>
-            <div class="dm-value">43% favoured concept A over B (illustrative)</div>
-          </div>
-        </div>
-        <p style="margin-top:18px;font-size:13px;color:#7f7a74;line-height:1.7">Balcony 3 polls and aggregated prediction data are available today, in aggregated form only. Individual-level sentiment dashboards, trailer-reach integrations and predictive modelling are future capabilities, not yet built.</p>
-        <div class="actions" style="margin-top:18px">
-          <a class="cta secondary" href="filmmakers.html">Explore Filmmaker Services</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SCENE SIX — TWO SIDES OF THE BALCONY ================= -->
-  <section class="scene">
-    <div class="container">
-      <div class="scene-head">
-        <div class="eyebrow" style="justify-content:center">Two Sides of the Balcony</div>
-        <h2>Bringing audiences and filmmakers closer.</h2>
-      </div>
-      <div class="sides-grid">
-        <div class="side-card lover reveal">
-          <div class="sc-eyebrow">For Movie Lovers</div>
-          <h3>Cinema is no longer a spectator sport.</h3>
-          <p>Discover films, make predictions, challenge your instincts and compete with other fans &mdash; all for free.</p>
-          <div class="actions"><a class="cta" href="#download">Download Balcony</a></div>
-        </div>
-        <div class="side-card filmmaker reveal">
-          <div class="sc-eyebrow">For Filmmakers</div>
-          <h3>Understand the conversation before the credits roll.</h3>
-          <p>Ask audiences questions, understand preferences, and explore structured feedback through Balcony's research services.</p>
-          <div class="actions"><a class="cta secondary" href="filmmakers.html">Work With Balcony</a></div>
-        </div>
+      <div class="fm-addon reveal">
+        <span class="sc-eyebrow">Also: For Filmmakers</span>
+        <p>Every prediction and poll on Balcony is a small, honest signal about what audiences think. We turn that into audience research for filmmakers &mdash; separate from the app, and not required reading if you're just here to play.</p>
+        <a class="fm-addon-link" href="filmmakers.html">See what that looks like &rarr;</a>
       </div>
     </div>
   </section>
