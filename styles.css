@@ -404,8 +404,8 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
 /* The "screen" payoff: the next movie fades in roughly where the
    theater screen sits in the photo, as if it's now playing there. */
 .screen-reveal{
-  position:absolute;top:14%;left:50%;transform:translateX(-50%);
-  width:min(220px,40vw);text-align:center;z-index:2;
+  position:absolute;top:17%;left:50%;transform:translate(-50%,-50%);
+  width:min(130px,22vw);text-align:center;z-index:2;
   opacity:var(--reveal,0);
 }
 .screen-reveal img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.25);box-shadow:0 20px 50px rgba(0,0,0,.6)}
