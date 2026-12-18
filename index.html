@@ -59,51 +59,46 @@
 
 <main id="main">
 
-  <!-- ================= SCENE ONE — OPENING ================= -->
-  <section class="opening">
-    <div class="container">
-      <div class="eyebrow" style="justify-content:center">For people who always have a take</div>
-      <h1>The movie doesn't start at your seat.<br>It starts long before.</h1>
-      <p class="opening-sub">Balcony is a prediction game for movie lovers: call a movie's verdict — Positive, Mixed or Negative — before it releases, earn points when you're right, and climb the leaderboard.</p>
-      <div class="actions" style="justify-content:center;margin-top:28px">
-        <a class="cta big" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
-        <a class="cta secondary big" href="#predict">Play a Demo</a>
+  <!-- ================= INTRO — theater seat to screen (WebGL2) =================
+       Default state (no JS / reduced motion / old browser): a plain static
+       section, still.jpg as the canvas's own CSS background, all content
+       visible, no scroll-pin. intro.js upgrades this into the scroll-driven
+       3D scene when motion is allowed and WebGL2 actually initializes. -->
+  <div class="intro" id="introPin">
+    <div class="intro-stage">
+      <canvas id="theaterCanvas" aria-hidden="true"></canvas>
+
+      <div class="intro-text intro-text-early" id="introTextEarly">
+        <div class="container">
+          <div class="eyebrow">For people who always have a take</div>
+          <h1>The movie doesn't start at your seat.<br>It starts long before.</h1>
+          <p class="opening-sub">Balcony is a prediction game for movie lovers: call a movie's verdict — Positive, Mixed or Negative — before it releases, earn points when you're right, and climb the leaderboard.</p>
+          <div class="actions">
+            <a class="cta big" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
+            <a class="cta secondary big" href="#predict">Play a Demo</a>
+          </div>
+          <div class="download-row">
+            <a class="store-btn" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">
+              <span class="sb-eyebrow">Download on the</span>
+              <span class="sb-label">Apple App Store</span>
+            </a>
+            <a class="store-btn android" href="https://balcony-android-waitlist.vercel.app" target="_blank" rel="noopener">
+              <span class="sb-eyebrow">Android &middot; closed testing</span>
+              <span class="sb-label">Join the Waitlist</span>
+            </a>
+          </div>
+          <a class="opening-skip" href="#predict">Skip the intro, make a call ↓</a>
+        </div>
       </div>
-      <div class="download-row" style="justify-content:center;margin-top:16px">
-        <a class="store-btn" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">
-          <span class="sb-eyebrow">Download on the</span>
-          <span class="sb-label">Apple App Store</span>
-        </a>
-        <a class="store-btn android" href="https://balcony-android-waitlist.vercel.app" target="_blank" rel="noopener">
-          <span class="sb-eyebrow">Android &middot; closed testing</span>
-          <span class="sb-label">Join the Waitlist</span>
-        </a>
+
+      <div class="intro-text intro-text-late" id="introTextLate" aria-hidden="true">
+        <p>Now Calling: Varanasi</p>
       </div>
-      <a class="opening-skip" href="#predict">Skip the intro, make a call ↓</a>
     </div>
-  </section>
+  </div>
 
   <div class="mobile-sticky-cta" id="mobileStickyCta">
     <a class="cta block" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
-  </div>
-
-  <div class="popcorn-pin" id="popcornPin">
-    <div class="popcorn-stage" id="popcornStage">
-      <div class="cinema-hero-bg" aria-hidden="true">
-        <img src="assets/hero/cinema-popcorn.jpg" alt="" loading="eager">
-      </div>
-      <div class="cinema-hero-overlay" aria-hidden="true"></div>
-
-      <div class="screen-reveal" id="screenReveal" aria-hidden="true">
-        <img src="assets/varanasi/varanasi-poster.jpg" alt="">
-        <p>Now Calling: Varanasi</p>
-      </div>
-
-      <!-- Reduced-motion fallback: same idea, no scroll-driven motion -->
-      <div class="popcorn-static container">
-        <p>Scroll to follow the journey from your seat to the screen — then make your call.</p>
-      </div>
-    </div>
   </div>
 
   <!-- ================= HOW IT WORKS — plain and upfront ================= -->
@@ -261,6 +256,7 @@
 </footer>
 
 <script src="script.js"></script>
+<script type="module" src="intro.js"></script>
 <script src="experience.js"></script>
 </body>
 </html>

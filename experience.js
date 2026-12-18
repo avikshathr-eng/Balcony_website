@@ -3,54 +3,14 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* =====================================================================
-     SCENE ONE — theater seat to screen
-     Normal document scroll only (no preventDefault / scroll hijacking).
-     Progress 0→1 across the tall .popcorn-pin container; a sticky inner
-     stage reads that progress and drives CSS custom properties: a
-     continuous dolly-zoom toward the screen, then the next movie fades
-     in where the screen sits, late in the scroll.
-     ===================================================================== */
-  var pin = document.getElementById("popcornPin");
-  var stage = document.getElementById("popcornStage");
-
-  function clamp01(n) {
-    return Math.max(0, Math.min(1, n));
-  }
-  function remap(p, start, end) {
-    if (end === start) return p >= end ? 1 : 0;
-    return clamp01((p - start) / (end - start));
-  }
-
-  if (pin && stage && !reduceMotion) {
-    var ticking = false;
-
-    function update() {
-      ticking = false;
-      var rect = pin.getBoundingClientRect();
-      var scrollable = rect.height - window.innerHeight;
-      var progress = scrollable > 0 ? clamp01(-rect.top / scrollable) : 0;
-
-      stage.style.setProperty("--dolly", progress);
-      stage.style.setProperty("--reveal", remap(progress, 0.6, 0.95));
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    update();
-  }
+  /* SCENE ONE (theater seat to screen) now lives in intro.js -- it drives
+     a WebGL2 canvas instead of the old CSS dolly-zoom photo, with its own
+     progress tracking over the combined .intro wrapper. */
 
   /* ---------- Mobile sticky download CTA ---------- */
   (function () {
     var stickyCta = document.getElementById("mobileStickyCta");
-    var heroSection = document.querySelector(".opening");
+    var heroSection = document.getElementById("introPin");
     var footerEl = document.querySelector(".footer");
     if (!stickyCta || !heroSection) return;
 
