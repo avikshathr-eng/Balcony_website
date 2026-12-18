@@ -113,10 +113,9 @@
       lockBtn.textContent = "Call Locked";
       spawnBurst();
       if (predictReveal) predictReveal.classList.add("show");
-      var revealEl = document.getElementById("predictRevealSection");
-      if (revealEl) {
-        revealEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      }
+      // No scrollIntoView here: the prediction panel lives inside the
+      // pinned cinematic stage now, so it's already on screen when this
+      // fires -- forcing a scroll would fight the pin.
     });
   }
 

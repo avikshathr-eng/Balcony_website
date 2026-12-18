@@ -59,40 +59,77 @@
 
 <main id="main">
 
-  <!-- ================= INTRO — theater seat to screen (WebGL2) =================
+  <!-- ================= INTRO — one continuous cinematic sequence (WebGL2) =================
        Default state (no JS / reduced motion / old browser): a plain static
-       section, still.jpg as the canvas's own CSS background, all content
-       visible, no scroll-pin. intro.js upgrades this into the scroll-driven
-       3D scene when motion is allowed and WebGL2 actually initializes. -->
+       section, still.jpg as the canvas's own CSS background, every beat's
+       content visible at once (headline, download CTA, film reveal, the
+       real prediction buttons), no scroll-pin. intro.js upgrades this into
+       the scroll-driven 3D sequence when motion is allowed and WebGL2
+       actually initializes -- the page is always fully functional. -->
   <div class="intro" id="introPin">
     <div class="intro-stage">
       <canvas id="theaterCanvas" aria-hidden="true"></canvas>
 
-      <div class="intro-text intro-text-early" id="introTextEarly">
+      <!-- Scene 1: the seat -->
+      <div class="intro-text intro-beat-1" id="introBeat1">
         <div class="container">
-          <div class="eyebrow">For people who always have a take</div>
-          <h1>The movie doesn't start at your seat.<br>It starts long before.</h1>
-          <p class="opening-sub">Balcony is a prediction game for movie lovers: call a movie's verdict — Positive, Mixed or Negative — before it releases, earn points when you're right, and climb the leaderboard.</p>
-          <div class="actions">
-            <a class="cta big" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
-            <a class="cta secondary big" href="#predict">Play a Demo</a>
-          </div>
-          <div class="download-row">
-            <a class="store-btn" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">
-              <span class="sb-eyebrow">Download on the</span>
-              <span class="sb-label">Apple App Store</span>
-            </a>
-            <a class="store-btn android" href="https://balcony-android-waitlist.vercel.app" target="_blank" rel="noopener">
-              <span class="sb-eyebrow">Android &middot; closed testing</span>
-              <span class="sb-label">Join the Waitlist</span>
-            </a>
-          </div>
-          <a class="opening-skip" href="#predict">Skip the intro, make a call ↓</a>
+          <h1>Your movie journey<br>doesn't start here.</h1>
         </div>
       </div>
 
-      <div class="intro-text intro-text-late" id="introTextLate" aria-hidden="true">
-        <p>Now Calling: Varanasi</p>
+      <!-- Download stays the primary action through every beat -->
+      <div class="intro-persist-cta">
+        <a class="cta big" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
+      </div>
+
+      <!-- Scene 2: the turn -->
+      <div class="intro-text intro-beat-2" id="introBeat2" aria-hidden="true">
+        <p>It starts long before the lights go down.</p>
+      </div>
+
+      <!-- Scene 3: the first look -->
+      <div class="intro-text intro-beat-3" id="introBeat3" aria-hidden="true">
+        <p>It starts with the first look.</p>
+      </div>
+
+      <!-- Scene 3 continued: film title/credits/glimpse docks onto the screen -->
+      <div class="intro-film-panel" id="introFilmPanel">
+        <div class="fm-title">VARANASI</div>
+        <p class="fm-credits">S. S. Rajamouli &middot; Mahesh Babu, Priyanka Chopra Jonas, Prithviraj Sukumaran</p>
+        <span class="fm-year">2027</span>
+        <button type="button" class="glimpse-toggle" id="glimpseToggle">
+          <span class="gt-play">▶</span> Watch Official Glimpse
+        </button>
+        <div class="glimpse-embed" id="glimpseEmbed"></div>
+      </div>
+
+      <!-- Scene 4: the real prediction, overlaid on the same screen -->
+      <div class="intro-predict-panel" id="introPredictPanel">
+        <p class="pb-q">You've seen the first look. What's your call?</p>
+        <div class="predict-choices">
+          <button type="button" class="predict-choice" data-call="Positive">Positive</button>
+          <button type="button" class="predict-choice" data-call="Mixed">Mixed</button>
+          <button type="button" class="predict-choice" data-call="Negative">Negative</button>
+        </div>
+        <div class="predict-lock-row">
+          <button type="button" class="cta" id="lockPrediction" disabled>Lock Your Call 🎬</button>
+          <span class="sim-note">Demo only — not submitted to the app</span>
+        </div>
+
+        <div class="predict-reveal" id="predictReveal">
+          <div class="predict-reveal-inner">
+            <div class="burst-layer" id="burstLayer"></div>
+            <div class="ticket-stamp">CALL<br>LOCKED</div>
+            <h3>And now, we wait.</h3>
+            <p>Your prediction is locked for this demo. But the movie's story is only beginning. Follow Varanasi's journey on Balcony, make real predictions, earn points and compete with other movie lovers.</p>
+            <div class="actions">
+              <a class="cta big" href="#download">Continue Playing on Balcony</a>
+              <a class="cta secondary big" href="#how">See How Balcony Works</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="demo-disclaimer">Interactive demonstration. No verdict is generated, no percentages are fabricated, and no points are awarded — real Varanasi predictions happen in the Balcony app. Promotional art used for editorial reference; Balcony is not affiliated with or endorsed by the Varanasi filmmaking team.</p>
       </div>
     </div>
   </div>
@@ -101,8 +138,8 @@
     <a class="cta block" href="https://apps.apple.com/app/id6809554627" target="_blank" rel="noopener">Download Balcony</a>
   </div>
 
-  <!-- ================= HOW IT WORKS — plain and upfront ================= -->
-  <section class="scene tight" id="how">
+  <!-- ================= SCENE 5: THE BALCONY EXPERIENCE ================= -->
+  <section class="scene tight intro-handoff" id="how">
     <div class="container">
       <div class="scene-head">
         <div class="eyebrow" style="justify-content:center">How Balcony Works</div>
@@ -125,62 +162,6 @@
     </div>
   </section>
 
-  <!-- ================= SCENE TWO — VARANASI PREDICTION ================= -->
-  <section class="scene feature-film" id="predict">
-    <div class="container">
-      <div class="scene-head">
-        <div class="eyebrow" style="justify-content:center">Try It Now</div>
-        <h2>Here's a real one. What's your call?</h2>
-      </div>
-
-      <div class="film-grid">
-        <div class="film-poster-wrap reveal">
-          <img src="assets/varanasi/varanasi-poster.jpg" alt="Varanasi teaser poster, featuring Mahesh Babu as Rudhra">
-        </div>
-        <div class="film-meta reveal">
-          <div class="fm-title">VARANASI</div>
-          <p class="fm-credits">Directed by S. S. Rajamouli<br>Starring Mahesh Babu, Priyanka Chopra Jonas, Prithviraj Sukumaran</p>
-          <span class="fm-year">2027</span>
-
-          <div>
-            <button type="button" class="glimpse-toggle" id="glimpseToggle">
-              <span class="gt-play">▶</span> Watch Official Glimpse
-            </button>
-            <div class="glimpse-embed" id="glimpseEmbed"></div>
-          </div>
-
-          <div class="predict-block" id="predictRevealSection">
-            <p class="pb-q">What do you think the audience reception for Varanasi will be?</p>
-            <div class="predict-choices">
-              <button type="button" class="predict-choice" data-call="Positive">Positive</button>
-              <button type="button" class="predict-choice" data-call="Mixed">Mixed</button>
-              <button type="button" class="predict-choice" data-call="Negative">Negative</button>
-            </div>
-            <div class="predict-lock-row">
-              <button type="button" class="cta" id="lockPrediction" disabled>Lock Your Call 🎬</button>
-              <span class="sim-note">Demo only — not submitted to the app</span>
-            </div>
-
-            <div class="predict-reveal" id="predictReveal">
-              <div class="predict-reveal-inner">
-                <div class="burst-layer" id="burstLayer"></div>
-                <div class="ticket-stamp">CALL<br>LOCKED</div>
-                <h3>And now, we wait.</h3>
-                <p>Your prediction is locked for this demo. But the movie's story is only beginning. Follow Varanasi's journey on Balcony, make real predictions, earn points and compete with other movie lovers.</p>
-                <div class="actions">
-                  <a class="cta big" href="#download">Continue Playing on Balcony</a>
-                  <a class="cta secondary big" href="#balcony3">Explore More</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p class="demo-disclaimer">This is an interactive demonstration. No verdict is generated, no percentages are fabricated, and no points are awarded — real Varanasi predictions happen in the Balcony app. Promotional art used for editorial reference; Balcony is not affiliated with or endorsed by the Varanasi filmmaking team.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= TRANSITION ================= -->
   <section class="scene tight" style="text-align:center;border-top:none">
     <div class="container">
@@ -188,7 +169,7 @@
     </div>
   </section>
 
-  <!-- ================= SCENE THREE — THE BALCONY 3 ================= -->
+  <!-- ================= THE BALCONY 3 ================= -->
   <section class="scene" id="balcony3">
     <div class="container">
       <div class="scene-head">

@@ -143,8 +143,8 @@ void main(){
   if(M==1){
     float seam=abs(abs(L.x)-.285);
     float fold=1.-.26*exp(-seam*285.)*smoothstep(.45,.6,L.y);
-    c=vec3(.74,.045,.071)*light*ao*fold;
-    c+=vec3(1.,.326,.18)*rim*(.065+.53*light)*ao;
+    c=vec3(.62,.04,.062)*light*ao*fold;
+    c+=vec3(1.,.326,.18)*rim*(.045+.34*light)*ao;
     c+=grain*.032*light;
   }else if(M==2){
     c=vec3(.092,.034,.05)*light+vec3(.45,.092,.058)*ao*(.2*back+top*.68+rim*.48)*(.4+light);
@@ -166,12 +166,12 @@ void main(){
  vec3 hit=eye.xyz+travel*dir;
  float dz=mod(hit.z+1.15,2.3)-1.15,dy=hit.y-3.3-.1*hit.z;
  float glow=length(vec2(dz,max(abs(dy)-.55,0.)));
- if(travel<D+.48 && hit.z> -14.7 && hit.z<8.)c+=gold*(.23*exp(-glow*2.3)+.39*exp(-glow*14.));
+ if(travel<D+.48 && hit.z> -14.7 && hit.z<8.)c+=gold*(.15*exp(-glow*2.3)+.26*exp(-glow*14.));
  float shaft=length(vec2(dir.x,dir.y-.135));
- c+=vec3(1.,.69,.52)*(.135*exp(-shaft*4.)+.045*exp(-abs(dir.y-.12)*12.))*smoothstep(1.,9.,D);
- c+=vec3(1.,.45,.19)*.17*t*exp(-length(vec2(dir.x,dir.y+.04))*3.)*(1.-smoothstep(.76,1.,p));
- c+=vec3(1.,.75,.51)*(.47*exp(-r*8.)+exp(-r*92.));
- if(M!=9)c+=gold*(.11*t*exp(-abs(P.z+15.)*.2)+.046*exp(-abs(P.y-4.)*1.2));
+ c+=vec3(1.,.69,.52)*(.09*exp(-shaft*4.)+.03*exp(-abs(dir.y-.12)*12.))*smoothstep(1.,9.,D);
+ c+=vec3(1.,.45,.19)*.11*t*exp(-length(vec2(dir.x,dir.y+.04))*3.)*(1.-smoothstep(.76,1.,p));
+ c+=vec3(1.,.75,.51)*(.3*exp(-r*8.)+.7*exp(-r*92.));
+ if(M!=9)c+=gold*(.08*t*exp(-abs(P.z+15.)*.2)+.03*exp(-abs(P.y-4.)*1.2));
  vec2 xy=vec2(dot(dir,vec3(-cos(eye.w),0,sin(eye.w))),dir.y-sin(lens.x));
  c*=1.-(.78-.71*smoothstep(.7,1.,p))*smoothstep(.16,.93,length(xy));
  color=vec4(c+grain*.009,1.);

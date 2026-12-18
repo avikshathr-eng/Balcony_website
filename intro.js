@@ -1,17 +1,24 @@
 /**
- * Theater intro: a real WebGL2 scene (theater.js) driven by scroll
- * progress over the #introPin wrapper. By default the page renders a
- * plain static section (still.jpg as the canvas's own CSS background) --
- * this script only *upgrades* it into the scroll-driven 3D version when
- * motion is allowed and WebGL2 actually works, so the page is always
- * fully visible and functional with zero JS, reduced motion, or an old
- * browser.
+ * Theater intro: one continuous cinematic sequence driven by a single
+ * scroll progress value (0->1) over #introPin -- camera, screen artwork,
+ * typography and the interactive prediction panel all read from it.
  *
- * Known gap: no approved landscape "First Look" still/trailer-frame
- * exists yet for Varanasi (only the portrait poster used elsewhere on
- * the page), so the screen keeps the module's procedural sunrise rather
- * than forcing a mismatched-aspect image onto it. Swap it in via
- * view.setArtwork(image) once a real landscape asset is supplied.
+ * Default state (no JS / reduced motion / WebGL2 unavailable): a plain
+ * static section, still.jpg as the canvas's own CSS background, the
+ * seat headline + download CTA + the interactive prediction panel all
+ * visible at once, no scroll-pin. This script only *upgrades* that into
+ * the scroll-driven sequence -- the page is always fully functional.
+ *
+ * Beats (progress ranges), matching theater.js's existing camera easing
+ * (pull 0-.38, turn .12-.635, rise .02-.55, push .66-1) rather than
+ * introducing new camera phases:
+ *   0.00-0.10  Scene 1 - the seat: "Your movie journey doesn't start here."
+ *   0.15-0.46  Scene 2 - the turn: "It starts long before the lights go down."
+ *   0.46-0.68  Scene 3 - the first look: "It starts with the first look."
+ *              + the Varanasi artwork is bound to the screen itself
+ *   0.52-1.00  Film title/credits/glimpse docks in as the screen resolves
+ *   0.76-1.00  Scene 4 - the real Positive/Mixed/Negative prediction panel
+ *   1.00       Canvas unpins into Scene 5 (the rest of the page)
  */
 import { createBalcony } from "./theater.js";
 
@@ -20,15 +27,33 @@ import { createBalcony } from "./theater.js";
 
   var pin = document.getElementById("introPin");
   var canvas = document.getElementById("theaterCanvas");
-  var textEarly = document.getElementById("introTextEarly");
-  var textLate = document.getElementById("introTextLate");
   if (!pin || !canvas) return;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) return; // Stay in the default static, full-height-free state.
 
+  var beat1 = document.getElementById("introBeat1");
+  var beat2 = document.getElementById("introBeat2");
+  var beat3 = document.getElementById("introBeat3");
+  var filmPanel = document.getElementById("introFilmPanel");
+  var predictPanel = document.getElementById("introPredictPanel");
+
   function clamp01(n) {
     return Math.max(0, Math.min(1, n));
+  }
+  function remap(p, start, end) {
+    if (end === start) return p >= end ? 1 : 0;
+    return clamp01((p - start) / (end - start));
+  }
+  function fadeWindow(p, inStart, inEnd, outStart, outEnd) {
+    var fadeIn = remap(p, inStart, inEnd);
+    var fadeOut = outEnd != null ? 1 - remap(p, outStart, outEnd) : 1;
+    return Math.min(fadeIn, fadeOut);
+  }
+  function setVisible(el, opacity, interactive) {
+    if (!el) return;
+    el.style.opacity = String(opacity);
+    el.style.pointerEvents = interactive && opacity > 0.05 ? "auto" : "none";
   }
 
   function localProgress() {
@@ -37,13 +62,12 @@ import { createBalcony } from "./theater.js";
     return scrollable > 0 ? clamp01(-rect.top / scrollable) : 0;
   }
 
-  function updateText(p) {
-    if (textEarly) {
-      textEarly.style.opacity = p < 0.14 ? "1" : String(Math.max(0, 1 - (p - 0.14) / 0.06));
-    }
-    if (textLate) {
-      textLate.style.opacity = p > 0.7 ? String(Math.min(1, (p - 0.7) / 0.12)) : "0";
-    }
+  function updateBeats(p) {
+    setVisible(beat1, fadeWindow(p, 0, 0, 0.1, 0.16), false);
+    setVisible(beat2, fadeWindow(p, 0.15, 0.21, 0.4, 0.46), false);
+    setVisible(beat3, fadeWindow(p, 0.46, 0.52, 0.62, 0.68), false);
+    setVisible(filmPanel, fadeWindow(p, 0.52, 0.6, 1, null), true);
+    setVisible(predictPanel, fadeWindow(p, 0.76, 0.84, 1, null), true);
   }
 
   var view = null;
@@ -56,7 +80,7 @@ import { createBalcony } from "./theater.js";
     requestAnimationFrame(function () {
       ticking = false;
       var p = localProgress();
-      updateText(p);
+      updateBeats(p);
       if (view) view.setProgress(p);
     });
   }
@@ -73,7 +97,6 @@ import { createBalcony } from "./theater.js";
     video.preload = "auto";
     video.setAttribute("aria-hidden", "true");
     video.className = canvas.className;
-    video.id = "";
     video.addEventListener("loadedmetadata", function () {
       try {
         video.currentTime = Math.max(0, video.duration - 1 / 30);
@@ -82,7 +105,12 @@ import { createBalcony } from "./theater.js";
       }
     });
     canvas.replaceWith(video);
-    updateText(0.85);
+    // With no live 3D scene, skip straight to the settled, interactive state.
+    setVisible(beat1, 0, false);
+    setVisible(beat2, 0, false);
+    setVisible(beat3, 0, false);
+    setVisible(filmPanel, 1, true);
+    setVisible(predictPanel, 1, true);
   }
 
   pin.classList.add("is-cinematic");
@@ -94,6 +122,21 @@ import { createBalcony } from "./theater.js";
         mountVideoFallback();
       },
     });
+
+    // Known-good asset: a landscape composite of the real Varanasi poster
+    // (blurred/extended to the screen's own aspect ratio so the shader's
+    // cover-fit doesn't crop it into a sliver). Replaces the procedural
+    // sunrise once it decodes; if it fails to load for any reason the
+    // sunrise just stays, which is a perfectly fine fallback.
+    var art = new Image();
+    art.src = "assets/varanasi/varanasi-screen.jpg";
+    art.decode()
+      .then(function () {
+        if (view) view.setArtwork(art);
+      })
+      .catch(function (err) {
+        console.warn("intro.js: first-look artwork failed to load:", err);
+      });
   } catch (err) {
     console.warn("theater.js init failed:", err);
     mountVideoFallback();
