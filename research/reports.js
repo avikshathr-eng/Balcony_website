@@ -25,7 +25,10 @@
 
   REPORTS.forEach(function (r) {
     var card = document.createElement("article");
-    card.className = "report-card reveal";
+    // No .reveal gating: this is the page's only content, near the very
+    // top -- hiding it behind a scroll/IntersectionObserver timing race
+    // is exactly what made this page read as "empty" on first glance.
+    card.className = "report-card";
     card.innerHTML =
       '<div class="rc-poster"><img src="' + r.poster + '" alt="' + r.title + ' poster" loading="lazy"></div>' +
       '<div>' +
@@ -40,21 +43,4 @@
       '</div>';
     list.appendChild(card);
   });
-
-  // Re-run reveal-on-scroll for the cards we just inserted.
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var cards = list.querySelectorAll(".reveal");
-  if (reduceMotion) {
-    cards.forEach(function (el) { el.classList.add("in-view"); });
-  } else if (cards.length) {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) entry.target.classList.add("in-view");
-        });
-      },
-      { threshold: 0.2 }
-    );
-    cards.forEach(function (el) { observer.observe(el); });
-  }
 })();

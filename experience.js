@@ -113,6 +113,11 @@
       lockBtn.textContent = "Call Locked";
       spawnBurst();
       if (predictReveal) predictReveal.classList.add("show");
+      // Hide the question/buttons/disclaimer entirely once locked, leaving
+      // only the compact confirmation -- avoids the panel growing tall
+      // enough to need its own internal scrollbar.
+      var predictPanel = document.getElementById("introPredictPanel");
+      if (predictPanel) predictPanel.classList.add("locked");
       // No scrollIntoView here: the prediction panel lives inside the
       // pinned cinematic stage now, so it's already on screen when this
       // fires -- forcing a scroll would fight the pin.

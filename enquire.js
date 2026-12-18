@@ -97,11 +97,9 @@
 
     if (honeypot) {
       // Likely a bot. Don't build/open a mailto link, but don't reveal
-      // the check either.
-      showStatus(
-        "success",
-        "Your email app should now open with your enquiry pre-filled. Review it and hit send to reach us."
-      );
+      // the check either -- and don't claim an email draft opened, since
+      // one didn't.
+      showStatus("success", "Thanks for reaching out.");
       form.reset();
       applyType("general");
       return;

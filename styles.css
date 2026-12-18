@@ -222,6 +222,9 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
 .feature-item{padding:18px 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-align:center}
 .feature-item .f-icon{font-size:22px}
 .feature-item .f-label{margin-top:8px;font-size:13px;font-weight:700;color:#e6e1da}
+.feature-item .f-desc{margin-top:8px;font-size:12.5px;color:#a9a49e;line-height:1.55}
+.feature-item .f-shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:0 auto}
+.feature-item .f-shot img{display:block;width:100%;height:auto}
 
 /* ---------- about ---------- */
 .about-grid{margin-top:28px;display:grid;grid-template-columns:1fr;gap:28px}
@@ -265,6 +268,7 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
 .services{margin-top:40px;display:flex;flex-direction:column;gap:18px}
 .service{padding:28px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012))}
 .service .svc-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.service .svc-icon{font-size:20px}
 .service .svc-num{font-size:13px;letter-spacing:.14em;color:#ff768d;font-weight:800}
 .service h3{font-size:22px;margin:4px 0 2px;letter-spacing:-.01em}
 .service .svc-tag{font-size:15px;color:var(--gold);font-weight:700;margin:0 0 14px}
@@ -388,10 +392,11 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
    scroll-driven 3D sequence -- the page is always fully functional. */
 .intro{position:relative}
 .intro-stage{position:relative;min-height:auto;overflow:visible;background:#050406;padding:48px 0}
-.intro.is-cinematic{height:500svh}
+.intro.is-cinematic{height:260svh}
 .intro.is-cinematic .intro-stage{
   position:sticky;top:0;height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:0;
 }
+.intro.is-cinematic #theaterCanvas{will-change:transform}
 
 #theaterCanvas{
   position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
@@ -406,7 +411,9 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
 .intro:not(.is-cinematic) .intro-film-panel,
 .intro:not(.is-cinematic) .intro-predict-panel{position:relative;inset:auto;opacity:1!important;pointer-events:auto!important}
 .intro:not(.is-cinematic) .intro-beat-2,
-.intro:not(.is-cinematic) .intro-beat-3{display:none} /* their lines only make sense mid-scroll; the static case shows beat 1 + both panels at once */
+.intro:not(.is-cinematic) .intro-beat-3,
+.intro:not(.is-cinematic) .intro-scroll-hint{display:none} /* their lines only make sense mid-scroll; the static case shows beat 1 + both panels at once */
+.intro:not(.is-cinematic) .predict-reveal{max-height:none}
 
 /* ---------- Cinematic (pinned) beat layers ---------- */
 .intro.is-cinematic .intro-text{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .1s linear}
@@ -416,7 +423,10 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg, rgba(5,4,6,.8) 0%, rgba(5,4,6,.45) 42%, transparent 68%);
 }
-.intro-beat-1 h1{font-size:clamp(30px,6vw,56px);line-height:1.08;letter-spacing:-.03em;color:#fff;max-width:480px;margin:0}
+.intro-beat-1 h1{font-size:clamp(28px,5.6vw,50px);line-height:1.08;letter-spacing:-.03em;color:#fff;max-width:460px;margin:0}
+.intro-beat-desc{margin:14px 0 0;max-width:420px;font-size:14px;line-height:1.6;color:#d3d0ca}
+.intro-jump{display:inline-flex;margin-top:16px;font-size:13px;font-weight:700;color:var(--gold);border-bottom:1px solid rgba(240,200,105,.4)}
+.intro-jump:hover{border-color:var(--gold)}
 
 .intro-beat-2,.intro-beat-3{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px}
 .intro-beat-2 p,.intro-beat-3 p{
@@ -431,24 +441,56 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
 }
 .intro.is-cinematic .intro-persist-cta{opacity:1;pointer-events:auto}
 
-/* Film reveal + prediction: a compact glass panel, roughly where the
-   screen sits in frame. Exact placement is a best estimate without a
-   live render to calibrate against -- nudge top/width if it reads off. */
+/* Persistent, subtle scroll-direction hint */
+.intro-scroll-hint{
+  position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,242,234,.45);
+  opacity:0;transition:opacity .4s ease;pointer-events:none;
+}
+.intro.is-cinematic .intro-scroll-hint{opacity:1}
+.hint-chevron{font-size:16px;line-height:1;animation:hintBounce 1.8s ease-in-out infinite}
+@keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.hint-chevron{animation:none}}
+
+/* Film reveal + prediction: positioned to one side on desktop so nothing
+   ever sits over the screen's central subject; stacked full-width below
+   it on mobile. Exact vertical placement is a best estimate without a
+   live render to calibrate against -- nudge if it reads off. */
 .intro-film-panel,.intro-predict-panel{
-  position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:3;
-  width:min(360px,88vw);text-align:center;
-  padding:18px 20px;border-radius:18px;
-  background:rgba(8,6,10,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);
+  position:absolute;z-index:3;
+  width:min(300px,42vw);text-align:left;
+  padding:16px 18px;border-radius:16px;
+  background:rgba(8,6,10,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);
   opacity:0;pointer-events:none;transition:opacity .15s linear;
 }
 .intro.is-cinematic .intro-film-panel,.intro.is-cinematic .intro-predict-panel{display:block}
-.intro-predict-panel{top:auto;bottom:6%;max-height:62vh;overflow-y:auto}
+.intro-film-panel{right:4%;top:10%}
+.intro-predict-panel{right:4%;bottom:8%;max-height:48vh;overflow-y:auto}
+.intro-predict-panel.locked .predict-active{display:none}
+.intro-predict-panel .pb-q{font-size:14px;margin-bottom:12px}
+.intro-predict-panel .predict-choices{gap:8px}
+.intro-predict-panel .predict-choice{padding:11px 10px;font-size:13px;min-height:44px}
+.intro-predict-panel .predict-lock-row{margin-top:12px;gap:8px}
+.intro-predict-panel .demo-disclaimer{font-size:10px;margin-top:10px}
+.intro-predict-panel .predict-reveal-inner{padding:18px}
+.intro-predict-panel .predict-reveal-inner h3{font-size:18px}
+.intro-predict-panel .predict-reveal-inner p{font-size:13px}
+
+@media(max-width:900px){
+  .intro-film-panel,.intro-predict-panel{
+    left:50%;right:auto;transform:translateX(-50%);
+    width:min(360px,90vw);text-align:center;top:auto;
+  }
+  .intro-film-panel{bottom:34%}
+  .intro-predict-panel{bottom:4%;max-height:40vh}
+}
 
 @media(max-width:800px){
   .intro-beat-1{padding-left:0;justify-content:center;text-align:center}
   .intro.is-cinematic .intro-beat-1::before{background:linear-gradient(180deg, rgba(5,4,6,.85) 0%, rgba(5,4,6,.5) 55%, transparent 100%)}
   .intro-beat-1 h1{max-width:320px}
-  .intro-film-panel,.intro-predict-panel{width:92vw;padding:14px 16px}
+  .intro-beat-desc{max-width:320px;margin-left:auto;margin-right:auto}
 }
 
 /* ---------- Scene Two: Varanasi prediction ---------- */

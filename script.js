@@ -41,6 +41,43 @@
       revealEls.forEach(function (el) {
         revealObserver.observe(el);
       });
+
+      // Direct navigation (e.g. a link landing on index.html#balcony3)
+      // shouldn't show a blank section while waiting on the observer --
+      // reveal the target and anything inside it immediately.
+      if (window.location.hash) {
+        var target = document.querySelector(window.location.hash);
+        if (target) {
+          target.classList.add("in-view");
+          target.querySelectorAll(".reveal, .t-step").forEach(function (el) {
+            el.classList.add("in-view");
+          });
+        }
+      }
     }
   }
+
+  /* ---------- platform-aware download CTAs ---------- */
+  var APP_STORE_URL = "https://apps.apple.com/app/id6809554627";
+  var ANDROID_WAITLIST_URL = "https://balcony-android-waitlist.vercel.app";
+
+  function detectPlatform() {
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) return "ios";
+    if (/Android/.test(ua)) return "android";
+    return "other";
+  }
+
+  var platform = detectPlatform();
+  document.querySelectorAll("[data-smart-download]").forEach(function (el) {
+    if (platform === "android") {
+      el.href = ANDROID_WAITLIST_URL;
+      var androidLabel = el.getAttribute("data-android-label");
+      if (androidLabel) el.textContent = androidLabel;
+      el.classList.add("is-android-cta");
+    } else {
+      el.href = APP_STORE_URL;
+    }
+  });
 })();

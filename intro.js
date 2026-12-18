@@ -37,6 +37,23 @@ import { createBalcony } from "./theater.js";
   var beat3 = document.getElementById("introBeat3");
   var filmPanel = document.getElementById("introFilmPanel");
   var predictPanel = document.getElementById("introPredictPanel");
+  var jumpLink = document.getElementById("introJump");
+
+  // "Make a Prediction" quick-jump: a plain #hash anchor can't reliably
+  // land at a given scroll *progress* here, since the target lives inside
+  // a position:sticky stage (its on-screen position barely moves across
+  // the whole pinned range) -- compute the real target scrollY instead.
+  if (jumpLink) {
+    jumpLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      var rect = pin.getBoundingClientRect();
+      var scrollable = rect.height - window.innerHeight;
+      if (scrollable <= 0) return;
+      var pinTop = rect.top + window.scrollY;
+      var targetProgress = 0.82; // comfortably inside the predict panel's visible window
+      window.scrollTo({ top: pinTop + targetProgress * scrollable, behavior: "smooth" });
+    });
+  }
 
   function clamp01(n) {
     return Math.max(0, Math.min(1, n));
