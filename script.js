@@ -76,8 +76,22 @@
       var androidLabel = el.getAttribute("data-android-label");
       if (androidLabel) el.textContent = androidLabel;
       el.classList.add("is-android-cta");
-    } else {
-      el.href = APP_STORE_URL;
+      return;
+    }
+
+    el.href = APP_STORE_URL;
+
+    // Desktop / unrecognized devices can't be routed to one store, so
+    // surface both options instead of silently defaulting to iOS.
+    if (platform === "other") {
+      var androidLabel2 = el.getAttribute("data-android-label") || "Join Android Waitlist";
+      var alt = document.createElement("a");
+      alt.href = ANDROID_WAITLIST_URL;
+      alt.target = "_blank";
+      alt.rel = "noopener";
+      alt.className = "smart-download-alt";
+      alt.textContent = androidLabel2;
+      el.insertAdjacentElement("afterend", alt);
     }
   });
 })();

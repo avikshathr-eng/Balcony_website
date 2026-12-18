@@ -43,15 +43,53 @@ import { createBalcony } from "./theater.js";
   // land at a given scroll *progress* here, since the target lives inside
   // a position:sticky stage (its on-screen position barely moves across
   // the whole pinned range) -- compute the real target scrollY instead.
+  //
+  // One-shot scrollTo isn't enough on its own: mobile browsers resize
+  // window.innerHeight as the address-bar/toolbar collapses *during* the
+  // scroll, so a Y computed from the pre-scroll viewport can settle at a
+  // different progress than intended. After the native smooth scroll
+  // actually finishes, re-measure and nudge (instantly, no new smooth
+  // animation) if it landed outside the panel's visible window.
   if (jumpLink) {
-    jumpLink.addEventListener("click", function (e) {
-      e.preventDefault();
+    var JUMP_PROGRESS = 0.9;
+
+    var targetYForProgress = function (progress) {
       var rect = pin.getBoundingClientRect();
       var scrollable = rect.height - window.innerHeight;
-      if (scrollable <= 0) return;
-      var pinTop = rect.top + window.scrollY;
-      var targetProgress = 0.82; // comfortably inside the predict panel's visible window
-      window.scrollTo({ top: pinTop + targetProgress * scrollable, behavior: "smooth" });
+      if (scrollable <= 0) return null;
+      return rect.top + window.scrollY + progress * scrollable;
+    };
+
+    var correctJumpLanding = function (attempt) {
+      var p = localProgress();
+      if (Math.abs(p - JUMP_PROGRESS) <= 0.04 || attempt >= 3) return;
+      var y = targetYForProgress(JUMP_PROGRESS);
+      if (y == null) return;
+      window.scrollTo({ top: y, behavior: "auto" });
+      window.setTimeout(function () {
+        correctJumpLanding(attempt + 1);
+      }, 180);
+    };
+
+    jumpLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      var y = targetYForProgress(JUMP_PROGRESS);
+      if (y == null) return;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      if ("onscrollend" in window) {
+        window.addEventListener(
+          "scrollend",
+          function handler() {
+            window.removeEventListener("scrollend", handler);
+            correctJumpLanding(0);
+          },
+          { once: true }
+        );
+      } else {
+        window.setTimeout(function () {
+          correctJumpLanding(0);
+        }, 500);
+      }
     });
   }
 

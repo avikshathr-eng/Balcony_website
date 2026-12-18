@@ -217,14 +217,13 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
 .rewards .actions{margin-top:20px}
 
 /* ---------- feature showcase ---------- */
-.feature-grid{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.feature-grid{margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(min-width:700px){.feature-grid{grid-template-columns:repeat(4,1fr)}}
-.feature-item{padding:18px 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-align:center}
-.feature-item .f-icon{font-size:22px}
-.feature-item .f-label{margin-top:8px;font-size:13px;font-weight:700;color:#e6e1da}
-.feature-item .f-desc{margin-top:8px;font-size:12.5px;color:#a9a49e;line-height:1.55}
-.feature-item .f-shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:0 auto}
-.feature-item .f-shot img{display:block;width:100%;height:auto}
+.feature-item{padding:20px 16px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-align:center;display:flex;flex-direction:column;align-items:center}
+.feature-item .f-icon{width:26px;height:26px;color:var(--gold)}
+.feature-item .f-icon svg{width:100%;height:100%;display:block}
+.feature-item .f-label{margin-top:10px;font-size:13px;font-weight:700;color:#e6e1da}
+.feature-item .f-desc{margin-top:6px;font-size:12.5px;color:#a9a49e;line-height:1.55}
 
 /* ---------- about ---------- */
 .about-grid{margin-top:28px;display:grid;grid-template-columns:1fr;gap:28px}
@@ -434,6 +433,18 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
   color:#f7f2ea;text-shadow:0 4px 20px rgba(0,0,0,.65);
 }
 
+/* Secondary link injected next to a smart-download CTA when the visitor's
+   platform can't be determined (desktop / unrecognized) -- surfaces the
+   Android option instead of silently defaulting to the App Store alone. */
+.smart-download-alt{
+  display:flex;align-items:center;justify-content:center;min-height:32px;
+  margin-top:10px;text-align:center;
+  font-size:12px;font-weight:700;color:var(--gold);
+  border-bottom:1px solid rgba(240,200,105,.4);
+}
+.smart-download-alt:hover{border-color:var(--gold)}
+.actions .smart-download-alt{display:inline-flex;align-items:center;margin-top:0}
+
 /* Download stays the primary action through every beat */
 .intro-persist-cta{
   position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:3;
@@ -441,17 +452,19 @@ h1{font-size:clamp(36px,8.4vw,72px);line-height:1.02;letter-spacing:-.04em;margi
 }
 .intro.is-cinematic .intro-persist-cta{opacity:1;pointer-events:auto}
 
-/* Persistent, subtle scroll-direction hint */
+/* Persistent scroll-direction hint -- noticeable but not noisy */
 .intro-scroll-hint{
-  position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:3;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,242,234,.45);
+  position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(247,242,234,.78);text-shadow:0 2px 10px rgba(0,0,0,.6);
   opacity:0;transition:opacity .4s ease;pointer-events:none;
 }
 .intro.is-cinematic .intro-scroll-hint{opacity:1}
-.hint-chevron{font-size:16px;line-height:1;animation:hintBounce 1.8s ease-in-out infinite}
-@keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){.hint-chevron{animation:none}}
+.hint-chevron{font-size:18px;line-height:1;animation:hintBounce 1.6s ease-in-out infinite}
+.hint-chevron-2{margin-top:-9px;animation-delay:.22s}
+@keyframes hintBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hint-chevron,.hint-chevron-2{animation:none;opacity:.8}}
 
 /* Film reveal + prediction: positioned to one side on desktop so nothing
    ever sits over the screen's central subject; stacked full-width below

@@ -12,9 +12,9 @@
       category: "Illustrative Research Edition · Limited Public Data",
       description:
         "An independent film strategy case study examining sequel expectations, creative reception, standout scenes, promotional campaigns, release timing, regional performance and strategic learnings for future films.",
-      poster: "../assets/research/ene-repeat-poster.jpg",
-      reportUrl: "ene-repeat.html",
-      downloadUrl: "../assets/research/ENE-Repeat-Beyond-the-Box-Office.pptx",
+      poster: "/assets/research/ene-repeat-poster.jpg",
+      reportUrl: "/research/ene-repeat",
+      downloadUrl: "/assets/research/ENE-Repeat-Beyond-the-Box-Office.pptx",
       downloadLabel: "Download Presentation (.pptx)",
       publicationDate: "December 2026",
     },
