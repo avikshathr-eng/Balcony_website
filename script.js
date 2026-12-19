@@ -81,16 +81,18 @@
 
     el.href = APP_STORE_URL;
 
-    // Desktop / unrecognized devices can't be routed to one store, so
-    // surface both options instead of silently defaulting to iOS.
-    if (platform === "other") {
-      var androidLabel2 = el.getAttribute("data-android-label") || "Join Android Waitlist";
+    // iOS and desktop/unrecognized visitors both land on the App Store
+    // link alone otherwise, with no visible path to the Android waitlist --
+    // show it immediately next to the primary CTA instead. Skipped inside
+    // the mobile sticky bar, where space is too tight for a second button.
+    if (!el.closest(".mobile-sticky-cta")) {
       var alt = document.createElement("a");
       alt.href = ANDROID_WAITLIST_URL;
       alt.target = "_blank";
       alt.rel = "noopener";
-      alt.className = "smart-download-alt";
-      alt.textContent = androidLabel2;
+      alt.className = "store-btn android smart-download-alt";
+      alt.innerHTML =
+        '<span class="sb-eyebrow">Coming New Year 2027</span><span class="sb-label">Join Android Waitlist</span>';
       el.insertAdjacentElement("afterend", alt);
     }
   });
